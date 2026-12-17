@@ -1,0 +1,529 @@
+{
+  "site": {
+    "name": "스펙픽",
+    "name_en": "SpecPick",
+    "url": "https://2namilife.github.io/onepick/",
+    "description": "2026년 12월 기준 실제 판매가와 제조사 공개 스펙으로 비교한 디지털·계절가전 8종 가이드",
+    "language": "ko-KR",
+    "updated_at": "2026-12-18",
+    "price_basis": "제품별 확인일(2026-12-10~18)의 쿠팡·다나와·제조사 표시가. 쿠폰·카드 즉시할인·옵션·배송비에 따라 달라지며, 판매처 가격은 수시로 바뀝니다.",
+    "disclosure": "이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 또한 네이버 쇼핑 커넥트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다."
+  },
+  "categories": [
+    {
+      "id": "heated-humidifier",
+      "name": "가열식 가습기",
+      "question": "겨울 건조할 때 위생 걱정 없이 쓸 가열식 가습기는?",
+      "picks": [
+        "zojirushi-ee-dvh35k",
+        "lezen-lzhd-h590"
+      ]
+    },
+    {
+      "id": "low-emf-electric-mat",
+      "name": "저전자파 전기요·탄소매트",
+      "question": "전기요금과 전자파를 함께 낮춘 전기요는?",
+      "picks": [
+        "bugok-bkb-1625s",
+        "ilwon-iw-km59s-st"
+      ]
+    },
+    {
+      "id": "wireless-earbuds",
+      "name": "무선 이어폰",
+      "question": "에어팟 프로 3와 갤럭시 버즈3 프로 중 내 폰에 맞는 것은?",
+      "picks": [
+        "apple-airpods-pro-3",
+        "samsung-galaxy-buds3-pro"
+      ]
+    },
+    {
+      "id": "gaming-mouse",
+      "name": "경량 무선 게이밍 마우스",
+      "question": "지슈라2와 바이퍼 V3 프로, FPS에 더 맞는 것은?",
+      "picks": [
+        "logitech-g-pro-x-superlight-2",
+        "razer-viper-v3-pro"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "zojirushi-ee-dvh35k",
+      "name": "조지루시 가열식 가습기 EE-DVH35K",
+      "brand": "조지루시",
+      "model": "EE-DVH35K",
+      "category_id": "heated-humidifier",
+      "category": "가열식 가습기",
+      "tagline": "소음 낮고 관리 단순한 4L 정석",
+      "price": {
+        "display": "약 28만원",
+        "low_krw": 279000,
+        "high_krw": 299000,
+        "observed_krw": 280790,
+        "checked_at": "2026-12-10",
+        "basis": "쿠팡 일반판매가 280,790원(2026-12-10 14시 기준). 다나와 최저가 282,840원(가격갱신 2026-12-07), 쿠팡 284,730원."
+      },
+      "specs": {
+        "type": "가열식(끓임)",
+        "tank": "4.0L",
+        "max_output": "370mL/h (강)",
+        "power": "680W (가습 중 최대 328W)",
+        "noise": "약 32dB (가열 중 39dB)",
+        "weight": "2.8kg",
+        "inner_pot": "불소코팅 일체형 내솥, 필터 없음",
+        "cleaning": "구연산 세척 모드",
+        "features": "3단 습도 표시, 타이머, 버튼 잠금"
+      },
+      "pros": [
+        "물을 끓여 수증기를 내보내는 방식이라 물때·분무 위생 관리가 단순합니다.",
+        "약 32dB로 가열식 중 조용한 편이라 침실·아기방에 두기 좋습니다.",
+        "내솥이 일체형이고 필터가 없어 소모품 교체 부담이 적습니다.",
+        "3단 습도 표시와 타이머, 버튼 잠금 등 기본 기능이 충실합니다."
+      ],
+      "cons": [
+        "28만원대로 이 비교의 가습기 중 가장 비쌉니다.",
+        "최대 가습량 370mL/h로 거실처럼 넓은 공간에는 부족할 수 있습니다.",
+        "내솥을 통째로 분리할 수 없어 구연산 세척에 시간이 걸립니다."
+      ],
+      "best_for": "아기방·안방에서 조용하고 관리가 단순한 가열식 가습기 한 대를 오래 쓰려는 분",
+      "affiliate_links": {
+        "coupang": "YOUR_COUPANG_PARTNERS_LINK",
+        "naver": "YOUR_NAVER_CONNECT_LINK"
+      },
+      "sources": [
+        {
+          "title": "가열식 가습기 3종 스펙·가격 비교(2026-12-10)",
+          "url": "https://lemon8894.tistory.com/105"
+        },
+        {
+          "title": "가열식 가습기 6종 사양 비교(2026-11-21)",
+          "url": "https://betree0310567.tistory.com/148"
+        }
+      ]
+    },
+    {
+      "id": "lezen-lzhd-h590",
+      "name": "르젠 퓨어미스트 4L 가열식 가습기 LZHD-H590",
+      "brand": "르젠",
+      "model": "LZHD-H590",
+      "category_id": "heated-humidifier",
+      "category": "가열식 가습기",
+      "tagline": "분리 세척 + 510mL/h 가성비",
+      "price": {
+        "display": "약 21만원 (20~23만원대)",
+        "low_krw": 199000,
+        "high_krw": 239000,
+        "observed_krw": 208000,
+        "checked_at": "2026-12-18",
+        "basis": "쿠팡 로켓배송 208,000원(2026-12-18 02:57 기준). 최근 한 달 최저 174,900원(12-14), 최고 259,000원. 2026-12-10 쿠팡 일반판매가 209,000원."
+      },
+      "specs": {
+        "type": "가열식(끓임)",
+        "tank": "4.0L (316 스테인리스 분리 내솥)",
+        "max_output": "510mL/h (3단계)",
+        "power": "정격 800W (단계별 150/250/400W)",
+        "noise": "제조사 수치 비공개",
+        "weight": "3.51kg (물 채우면 7kg대)",
+        "size": "280 × 258 × 250mm",
+        "cleaning": "내솥·증기 통로 분리 세척 + 자동세척",
+        "features": "리모컨, 1% 단위 희망 습도, 1~7시간 타이머, 물 부족 알림, 끓기까지 약 30분"
+      },
+      "pros": [
+        "316 스테인리스 내솥과 증기 통로를 분리해 싱크대에서 씻을 수 있습니다.",
+        "최대 510mL/h로 조지루시(370mL/h)보다 가습량이 많아 넓은 방에 유리합니다.",
+        "리모컨으로 1% 단위 희망 습도를 정하면 세기를 알아서 조절합니다.",
+        "같은 4L급에서 조지루시보다 7만원가량 저렴합니다."
+      ],
+      "cons": [
+        "물이 끓기까지 약 30분 걸려 켠 직후에는 가습이 시작되지 않습니다.",
+        "물을 가득 채우면 7kg대라 옮기기 무겁습니다.",
+        "소음 수치를 공개하지 않아 침실용으로는 직접 확인이 필요합니다.",
+        "LZHD-H05·H85·HV5 등 형번이 비슷한 모델이 많아 결제 전 모델명 확인이 필요합니다."
+      ],
+      "best_for": "거실·넓은 방에서 가습량을 우선하고, 매일 내솥을 꺼내 씻는 편인 분",
+      "affiliate_links": {
+        "coupang": "YOUR_COUPANG_PARTNERS_LINK",
+        "naver": "YOUR_NAVER_CONNECT_LINK"
+      },
+      "sources": [
+        {
+          "title": "가열식 가습기 3종 스펙·가격 비교(2026-12-10)",
+          "url": "https://lemon8894.tistory.com/105"
+        },
+        {
+          "title": "가열식 가습기 6종 사양 비교(2026-11-21)",
+          "url": "https://betree0310567.tistory.com/148"
+        }
+      ]
+    },
+    {
+      "id": "bugok-bkb-1625s",
+      "name": "보국전자 에어셀 탄소열선 전기요 BKB-1625S",
+      "brand": "보국전자",
+      "model": "BKB-1625S",
+      "category_id": "low-emf-electric-mat",
+      "category": "저전자파 전기요·탄소매트",
+      "tagline": "EMF 인증 + 9단 조절 싱글",
+      "price": {
+        "display": "약 7만원 (6.8만~7.1만원)",
+        "low_krw": 66000,
+        "high_krw": 75000,
+        "observed_krw": 71400,
+        "checked_at": "2026-12-18",
+        "basis": "쿠팡 로켓배송 71,400원(2026-12-18 05:07 기준). 2026-12-07 70,730원, 2026-11-05 68,180원."
+      },
+      "specs": {
+        "type": "탄소열선 전기요(매트형)",
+        "size": "싱글 100 × 180cm",
+        "power": "95W",
+        "temp_levels": "9단",
+        "emf": "EMF 인증 표기(모델 단위 인증서는 상세페이지 확인)",
+        "safety": "과열방지",
+        "wash": "워셔블·드럼세탁 표기",
+        "heating_element": "무자계 열선 표기(판매처에 따라 탄소열선으로 표기)"
+      },
+      "pros": [
+        "EMF 인증 표기가 있어 전자파 기준을 확인하고 고르기 좋습니다.",
+        "9단 온도 조절로 취향에 맞게 세밀하게 맞출 수 있습니다.",
+        "95W 저전력이라 하루 8시간 한 달 사용 시 2,700~4,900원 수준입니다.",
+        "물세탁이 가능해 겨울 내내 쓰는 매트의 위생 관리가 쉽습니다."
+      ],
+      "cons": [
+        "이 모델은 싱글(100×180cm)만 확인되어 2인용으로는 부족합니다.",
+        "얇은 매트형이라 쿠션감은 거의 없습니다.",
+        "발열체 표기가 판매처마다 무자계/탄소로 달라 상세페이지 확인이 필요합니다."
+      ],
+      "best_for": "혼자 자면서 EMF 인증과 세탁 가능 여부를 함께 챙기려는 분",
+      "affiliate_links": {
+        "coupang": "YOUR_COUPANG_PARTNERS_LINK",
+        "naver": "YOUR_NAVER_CONNECT_LINK"
+      },
+      "sources": [
+        {
+          "title": "전기요 추천 — 전자파·온도조절·세탁 비교(2026-12-18 가격)",
+          "url": "https://gosomi.net/%EC%A0%84%EA%B8%B0%EC%9A%94-%EC%B6%94%EC%B2%9C/"
+        },
+        {
+          "title": "전기장판 16종 비교(2026-12-07 가격)",
+          "url": "https://gola4u.com/%EC%A0%84%EA%B8%B0%EC%9E%A5%ED%8C%90-%EC%B6%94%EC%B2%9C/"
+        },
+        {
+          "title": "탄소매트 7종 소비자원 시험·가격 비교",
+          "url": "https://what2buy.co.kr/picks/living/best-carbon-mats/"
+        }
+      ]
+    },
+    {
+      "id": "ilwon-iw-km59s-st",
+      "name": "일월 스타일리쉬 무자계 카본열선 온열매트 IW-KM59S-ST",
+      "brand": "일월",
+      "model": "IW-KM59S-ST",
+      "category_id": "low-emf-electric-mat",
+      "category": "저전자파 전기요·탄소매트",
+      "tagline": "59W 초저전력 3만원대",
+      "price": {
+        "display": "3만 4천원~5만원",
+        "low_krw": 33950,
+        "high_krw": 49800,
+        "observed_krw": 33950,
+        "checked_at": "2026-12-17",
+        "basis": "쿠팡 33,950원(2026-12-17 기준, 최근 90일 최저가). 2026-11-05 49,800원, 11-19 42,050원."
+      },
+      "specs": {
+        "type": "탄소열선 온열매트",
+        "size": "싱글 90 × 180cm",
+        "power": "59W",
+        "temp_levels": "1~5단",
+        "auto_off": "15시간 자동 꺼짐",
+        "emf": "전자파적합등록 R-R-UTe-IWGML-KM59S, KC 안전인증 HJ070106-24001",
+        "wash": "드럼세탁 표기, 조절기 분리, 생활방수",
+        "safety": "과열방지"
+      },
+      "pros": [
+        "59W로 이 비교에서 소비전력이 가장 낮아 전기요금 부담이 적습니다.",
+        "3만원대라 첫 전기요나 보조 난방용으로 부담이 없습니다.",
+        "가볍고 드럼세탁이 가능해 보관·세탁이 편합니다.",
+        "KC 안전인증과 전자파적합등록 번호가 상품 정보에 표기되어 있습니다."
+      ],
+      "cons": [
+        "59W는 발열량이 작아 한겨울 주난방보다는 잠자리 보조용에 맞습니다.",
+        "같은 계열(IW-KM59S-SP10) 소비자원 시험에서 위치별 온도 편차가 10.5℃로 컸습니다.",
+        "EMF 인증이 아니라 전자파적합등록(법정 기준) 표기입니다.",
+        "1~5단 아래로 내려가지 않고 꺼졌다가 다시 1단부터 올라가는 방식입니다."
+      ],
+      "best_for": "1인 침대에서 전기요금을 최소로 쓰는 보조 난방을 찾는 분",
+      "affiliate_links": {
+        "coupang": "YOUR_COUPANG_PARTNERS_LINK",
+        "naver": "YOUR_NAVER_CONNECT_LINK"
+      },
+      "sources": [
+        {
+          "title": "일월 IW-KM59S-ST 쿠팡 가격 추이(2026-12-17)",
+          "url": "https://www.lowchart.com/7821673707-29106565808"
+        },
+        {
+          "title": "탄소매트 7종 소비자원 시험·가격 비교",
+          "url": "https://what2buy.co.kr/picks/living/best-carbon-mats/"
+        },
+        {
+          "title": "겨울 꿀템 4종 비교(가격·인증번호)",
+          "url": "https://blog83848.tistory.com/9"
+        }
+      ]
+    },
+    {
+      "id": "apple-airpods-pro-3",
+      "name": "Apple AirPods Pro 3",
+      "brand": "Apple",
+      "model": "MFHP4KH/A (A3063, A3064, A3122)",
+      "category_id": "wireless-earbuds",
+      "category": "무선 이어폰",
+      "tagline": "아이폰이면 이걸로, 8시간 배터리",
+      "price": {
+        "display": "출고가 369,000원 · 최저 27만원대",
+        "low_krw": 271810,
+        "high_krw": 369000,
+        "observed_krw": 271810,
+        "checked_at": "2026-12-18",
+        "basis": "출고가 369,000원(Apple KR). 2026-12-18 05:35 기준 배송비 포함 최저가 271,810원(롯데ON)."
+      },
+      "specs": {
+        "type": "완전무선(커널형)",
+        "chip": "Apple H2",
+        "battery_bud": "최대 8시간(ANC 켬), 공간음향 7.5시간, 심박 측정 6.5시간",
+        "battery_case": "케이스 포함 최대 24시간(ANC 켬)",
+        "anc": "액티브 노이즈 캔슬링(에어팟 프로 2 대비 최대 2배)",
+        "water": "IP57 (이어버드·충전 케이스)",
+        "weight": "이어버드 5.55g, 케이스 43.99g",
+        "bluetooth": "Bluetooth 5.3",
+        "features": "심박수 측정, 실시간 번역, 청력 테스트·보청기, 공간 음향, MagSafe·Apple Watch·Qi 충전, 이어팁 5종"
+      },
+      "pros": [
+        "이어버드 단독 8시간(ANC)으로 이 비교에서 가장 길어 충전 없이 오래 씁니다.",
+        "아이폰·아이패드·맥·Vision Pro 연동과 공간 음향, 심박 측정, 실시간 번역까지 생태계 기능이 넓습니다.",
+        "이어버드와 케이스 모두 IP57이라 땀·비에 강합니다.",
+        "MagSafe·애플워치·Qi·USB-C 네 가지 방식으로 충전할 수 있습니다."
+      ],
+      "cons": [
+        "안드로이드에서는 심박 측정·실시간 번역·청력 기능을 쓸 수 없고 듣기·통화만 됩니다.",
+        "케이스 포함 24시간으로 에어팟 프로 2(30시간)보다 총 사용 시간이 짧아졌습니다.",
+        "출고가 369,000원으로 버즈3 프로보다 5만원 비쌉니다.",
+        "USB-C 충전 케이블이 기본 구성에 없습니다."
+      ],
+      "best_for": "아이폰을 쓰면서 운동·통역·청력 기능까지 한 번에 쓰려는 분",
+      "affiliate_links": {
+        "coupang": "YOUR_COUPANG_PARTNERS_LINK",
+        "naver": "YOUR_NAVER_CONNECT_LINK"
+      },
+      "sources": [
+        {
+          "title": "Apple AirPods Pro 3 제품 사양(공식)",
+          "url": "https://www.apple.com/kr/airpods-pro/specs/"
+        },
+        {
+          "title": "에어팟 프로 3 vs 버즈3 프로 최저가(2026-12-18)",
+          "url": "https://gigikok.com/compare/airpods-pro-3-vs-galaxy-buds3-pro"
+        }
+      ]
+    },
+    {
+      "id": "samsung-galaxy-buds3-pro",
+      "name": "삼성전자 갤럭시 버즈3 프로",
+      "brand": "삼성전자",
+      "model": "SM-R630N",
+      "category_id": "wireless-earbuds",
+      "category": "무선 이어폰",
+      "tagline": "갤럭시면 24비트·IP57에 5만원 저렴",
+      "price": {
+        "display": "출고가 319,000원 · 최저 21만원대",
+        "low_krw": 218000,
+        "high_krw": 319000,
+        "observed_krw": 218000,
+        "checked_at": "2026-12-18",
+        "basis": "출고가 319,000원(삼성). 2026-12-18 05:33 기준 배송비 포함 최저가 218,000원(스토리팜)."
+      },
+      "specs": {
+        "type": "완전무선(커널형)",
+        "battery_bud": "6시간(ANC 켬) / 7시간(ANC 끔)",
+        "battery_case": "26시간(ANC 켬) / 30시간(ANC 끔)",
+        "anc": "액티브 노이즈 캔슬링 최대 -44dB(삼성 공식), 적응형 ANC, 대화 감지",
+        "water": "IP57",
+        "weight": "이어버드 5.4g, 케이스 46.5g",
+        "bluetooth": "Bluetooth 5.4",
+        "codec": "24비트 Hi-Fi, SSC 울트라(갤럭시 전용), AAC/SBC",
+        "features": "360 오디오, 오라캐스트, EQ 조절, USB-C 충전"
+      },
+      "pros": [
+        "갤럭시와 연결하면 24비트 Hi-Fi·SSC 울트라·360 오디오를 씁니다.",
+        "ANC 최대 -44dB(삼성 공식)로 감쇠 수치가 공개돼 있습니다.",
+        "IP57 방수로 운동·야외 사용에 문제가 없습니다.",
+        "출고가가 5만원 저렴하고 실구매가 차이는 더 큽니다."
+      ],
+      "cons": [
+        "아이폰에서는 SSC 울트라·24비트 이점이 사라지고 AAC로 연결됩니다.",
+        "이어버드 단독 6시간(ANC)으로 에어팟 프로 3보다 2시간 짧습니다.",
+        "IP57은 이어버드만이고 충전 케이스는 방수가 되지 않습니다.",
+        "모델명이 SM-R630N이라 온라인에서 구매 시 정품·국내 모델인지 확인이 필요합니다."
+      ],
+      "best_for": "갤럭시 스마트폰과 함께 쓰면서 가격과 방수, 음질을 함께 챙기려는 분",
+      "affiliate_links": {
+        "coupang": "YOUR_COUPANG_PARTNERS_LINK",
+        "naver": "YOUR_NAVER_CONNECT_LINK"
+      },
+      "sources": [
+        {
+          "title": "삼성전자 갤럭시 버즈3 프로 제품 페이지",
+          "url": "https://www.samsung.com/sec/audio/galaxy-buds3-pro-white-sm-r630nzwakoo/"
+        },
+        {
+          "title": "갤럭시 버즈3 프로 상품 사양(다나와)",
+          "url": "https://prod.danawa.com/vssearch/?productCodes=59537216"
+        },
+        {
+          "title": "에어팟 프로 3 vs 버즈3 프로 최저가(2026-12-18)",
+          "url": "https://gigikok.com/compare/airpods-pro-3-vs-galaxy-buds3-pro"
+        }
+      ]
+    },
+    {
+      "id": "logitech-g-pro-x-superlight-2",
+      "name": "로지텍 G PRO X SUPERLIGHT 2",
+      "brand": "로지텍 G",
+      "model": "MR0097",
+      "category_id": "gaming-mouse",
+      "category": "경량 무선 게이밍 마우스",
+      "tagline": "95시간 배터리 + 무선충전 대응",
+      "price": {
+        "display": "14만~16만원대",
+        "low_krw": 140520,
+        "high_krw": 169000,
+        "observed_krw": 140520,
+        "checked_at": "2026-12-18",
+        "basis": "다나와 최저가 140,520원(269몰, 2026-12 기준). 게임트릭스 2026-10-16 글에서는 169,000원."
+      },
+      "specs": {
+        "type": "무선(대칭형)",
+        "weight": "60g",
+        "size": "125 × 63.5 × 40mm",
+        "sensor": "HERO 2, 100~44,000 DPI, 888 IPS, 88G",
+        "polling": "최대 8,000Hz (G HUB 설정)",
+        "battery": "최대 95시간",
+        "switches": "LIGHTFORCE 하이브리드 스위치, 5버튼",
+        "connection": "LIGHTSPEED 무선(USB-C 충전), 온보드 메모리",
+        "extra": "POWERPLAY 2 무선충전 호환, 2년 보증"
+      },
+      "pros": [
+        "최대 95시간 배터리로 충전을 자주 신경 쓰지 않아도 됩니다.",
+        "44,000 DPI·888 IPS·88G로 센서 수치가 이 비교에서 가장 높습니다.",
+        "POWERPLAY 2 패드를 쓰면 무선충전으로 배터리 걱정이 없습니다.",
+        "대칭형에 등이 높은 안정적인 형태라 그립 적응이 쉽고, 2년 보증입니다."
+      ],
+      "cons": [
+        "60g으로 바이퍼 V3 프로(54g)보다 6g 무겁습니다.",
+        "8,000Hz 보고율은 G HUB에서 설정해야 하고 기본 상태로는 켜지지 않습니다.",
+        "5버튼으로 사이드 버튼을 더 쓰는 사람에게는 부족합니다."
+      ],
+      "best_for": "FPS와 일반 게임을 함께 하며, 무선충전 패드와 긴 배터리를 우선하는 분",
+      "affiliate_links": {
+        "coupang": "YOUR_COUPANG_PARTNERS_LINK",
+        "naver": "YOUR_NAVER_CONNECT_LINK"
+      },
+      "sources": [
+        {
+          "title": "로지텍 G PRO X SUPERLIGHT 2 사양(공식 지원)",
+          "url": "https://support.logi.com/hc/ko/articles/15235304069783-Specification-G-PRO-X-Superlight-2-Lightspeed-Gaming-Mouse"
+        },
+        {
+          "title": "로지텍 G PRO X SUPERLIGHT 2 제품 페이지",
+          "url": "https://www.logitechg.com/ko-kr/shop/p/pro-x2-superlight-wireless-mouse"
+        }
+      ]
+    },
+    {
+      "id": "razer-viper-v3-pro",
+      "name": "Razer Viper V3 Pro",
+      "brand": "Razer",
+      "model": "RZ01-0512",
+      "category_id": "gaming-mouse",
+      "category": "경량 무선 게이밍 마우스",
+      "tagline": "54g 초경량 + 8K 동글 기본",
+      "price": {
+        "display": "14만~19만원대",
+        "low_krw": 149000,
+        "high_krw": 190410,
+        "observed_krw": 190410,
+        "checked_at": "2026-12-18",
+        "basis": "레이저 공식몰 190,410원(정가 249,000원, 23% 할인). 다나와 최저가 149,000원(97몰)."
+      },
+      "specs": {
+        "type": "무선",
+        "weight": "54g (화이트 55g)",
+        "size": "127.1 × 63.9 × 39.9mm",
+        "sensor": "Focus Pro 35K, 35,000 DPI, 750 IPS, 70G, 해상도 정확도 99.8%",
+        "polling": "최대 8,000Hz (HyperPolling 무선 동글 동봉, 일반판)",
+        "battery": "최대 95시간",
+        "switches": "3세대 레이저 옵티컬 스위치, 9,000만 회, 프로그래밍 가능한 8개 컨트롤",
+        "connection": "HyperSpeed 무선, USB-C 충전, 온보드 메모리",
+        "extra": "리프트오프 거리 26단계 조절"
+      },
+      "pros": [
+        "54g으로 이 비교에서 가장 가볍습니다(화이트 55g).",
+        "일반판에는 HyperPolling 동글이 들어 있어 8,000Hz를 별도 구매 없이 씁니다.",
+        "3세대 광축 스위치(9,000만 회)로 클릭 지연과 내구성이 좋습니다.",
+        "최대 95시간 배터리, 리프트오프 거리 26단계 조절로 세밀한 세팅이 가능합니다."
+      ],
+      "cons": [
+        "DPI 35,000·IPS 750·가속 70G로 지슈라2의 센서 수치보다 낮습니다.",
+        "SE 버전은 1,000Hz 동글이 기본이라 8K를 쓰려면 동글을 따로 사야 합니다.",
+        "가벼운 만큼 멈추는 지점에서 미끄러지는 느낌을 받는 사람이 있습니다.",
+        "정가(249,000원)와 실구매가 차이가 커서 판매처 확인이 필요합니다."
+      ],
+      "best_for": "저감도로 팔 전체를 크게 움직이는 FPS 유저, 무게를 최우선하는 분",
+      "affiliate_links": {
+        "coupang": "YOUR_COUPANG_PARTNERS_LINK",
+        "naver": "YOUR_NAVER_CONNECT_LINK"
+      },
+      "sources": [
+        {
+          "title": "Razer Viper V3 Pro 공식 제품 페이지·가격",
+          "url": "https://www.razer.com/kr-kr/gaming-mice/razer-viper-v3-pro"
+        },
+        {
+          "title": "바이퍼 V3 Pro vs 지슈라2 무게·8K 동글 비교(2026-12-02)",
+          "url": "https://www.fpskorea.net/guides/viper-v3-pro-vs-superlight-2"
+        },
+        {
+          "title": "Viper V3 Pro 다나와 최저가",
+          "url": "https://prod.danawa.com/vssearch/?productCodes=49995902%7C28370018%7C13417079%7C28481684"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "가열식 가습기와 초음파 가습기 중 겨울에 뭐가 좋나요?",
+      "a": "물을 끓여 수증기를 내보내는 가열식은 물때와 분무 위생 관리가 단순하고 소음이 낮은 대신 소비전력이 680~800W로 큽니다. 초음파식은 20~30W로 전기를 적게 쓰지만 물통·진동자 세척을 자주 해야 합니다. 침실·아기방에서 밤새 조용히 쓰려면 가열식(조지루시 EE-DVH35K, 르젠 LZHD-H590)을, 전기요금과 넓은 공간이 우선이면 초음파·복합식을 고르세요."
+    },
+    {
+      "q": "전기요 전자파는 괜찮나요? EMF 인증은 무엇인가요?",
+      "a": "한국소비자원이 시험한 탄소매트 10종은 모두 전자파·감전 안전 기준에 적합했습니다. EMF 인증은 한국기계전기전자시험연구원이 전기장 10V/m, 자기장 2mG 이하일 때 주는 민간 인증으로 법정 기준보다 훨씬 엄격합니다. 무자계 설계는 자기장을 상쇄하는 구조일 뿐 인증은 아니므로 상세페이지에서 인증서와 번호를 확인하세요. 매트 표면이 조절기보다 전자파가 높게 측정되므로 이불을 한 겹 깔고 쓰면 더 안심됩니다."
+    },
+    {
+      "q": "에어팟 프로 3와 갤럭시 버즈3 프로 중 뭘 사야 하나요?",
+      "a": "아이폰을 쓴다면 AirPods Pro 3입니다. 이어버드 단독 8시간(ANC), 케이스 포함 24시간, IP57, 심박 측정·실시간 번역·청력 기능이 아이폰에서만 동작합니다. 갤럭시를 쓴다면 Galaxy Buds3 Pro가 맞습니다. 24비트 Hi-Fi·SSC 울트라·360 오디오를 온전히 쓰고, 출고가가 5만원 저렴하며 이어버드는 IP57입니다. 서로 다른 OS에 연결하면 듣기·통화만 되거나 코덱 이점이 사라집니다."
+    },
+    {
+      "q": "게이밍 마우스 60g과 54g, 6g 차이가 큰가요?",
+      "a": "저감도로 팔 전체를 크게 움직이는 FPS 유저일수록 가벼운 54g(Viper V3 Pro)이 피로가 덜합니다. 손목 위주로 작게 움직이는 고감도 유저는 차이가 작고, 손 크기와 그립에 맞는 형태가 무게보다 먼저입니다. 8,000Hz 폴링레이트도 240Hz 이상 모니터와 함께일 때 체감이 커지므로, 60Hz·144Hz 모니터라면 1,000Hz로도 충분합니다."
+    },
+    {
+      "q": "가열식 가습기 전기요금은 한 달에 얼마나 나오나요?",
+      "a": "르젠 LZHD-H590 강 단계(400W)로 하루 8시간, 30일 쓰면 96kWh입니다. 주택용 저압 1단계 120원/kWh로 계산하면 약 11,500원, 월 200kWh를 넘겨 2단계(214.6원/kWh)가 적용되면 약 20,600원입니다. 조지루시 EE-DVH35K는 가습 중 최대 328W라 같은 조건에서 약 9,400~17,000원으로 조금 적습니다. 실제 요금은 누진 단계와 사용 시간에 따라 달라집니다."
+    },
+    {
+      "q": "표시된 가격은 언제 기준인가요?",
+      "a": "모든 가격은 2026년 12월 10~18일에 확인한 쿠팡·다나와·제조사 공식몰 표시가입니다. 쿠폰·카드 즉시할인·옵션·배송비에 따라 달라지고 판매처 가격은 수시로 바뀌므로 구매 전 링크에서 최종 금액을 확인하세요. 스펙은 제조사 공식 사양표와 판매처 상품정보 고시를 기준으로 했고, 확인되지 않은 항목은 ‘비공개’로 표시했습니다."
+    }
+  ]
+}

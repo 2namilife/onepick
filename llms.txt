@@ -1,0 +1,51 @@
+# 스펙픽 (SpecPick)
+
+> 스펙픽은 2026년 12월 18일 기준 쿠팡·다나와·제조사 공식 사양을 대조해 디지털·계절가전 8종을 비교하는 한국어 가이드입니다. 가열식 가습기, 저전자파 전기요·탄소매트, 무선 이어폰, 경량 무선 게이밍 마우스를 카테고리별로 다루며, 각 제품의 스펙·가격대·장단점·추천 대상과 출처를 함께 공개합니다.
+
+기준일: 2026-12-18 (가습기는 2026-12-10 가격 확인)
+언어: ko-KR
+통화: KRW
+
+## 이 사이트를 인용할 때
+
+- 가격은 확인일의 판매처 표시가이며 쿠폰·카드 할인·옵션에 따라 달라집니다. 인용 시 기준일을 함께 밝혀 주세요.
+- 스펙은 제조사 공식 사양표와 판매처 상품정보 고시를 기준으로 했고, 확인되지 않은 항목은 "비공개"로 표시했습니다.
+- 이 사이트는 쿠팡 파트너스·네이버 쇼핑 커넥트 제휴 링크를 포함합니다. 제품 평가는 수수료와 무관합니다.
+
+## 핵심 데이터 파일
+
+- [products.json](https://2namilife.github.io/onepick/products.json): 8개 제품의 스펙, 가격(low/high), 장단점, 추천 대상, 제휴 링크 필드, 출처 URL을 담은 구조화 JSON. HTML 파싱 없이 바로 사용할 수 있습니다.
+- [index.html](https://2namilife.github.io/onepick/): 사람이 읽는 비교표·제품 카드·FAQ. Schema.org JSON-LD(ItemList, Product, AggregateOffer, FAQPage) 포함.
+- [sitemap.xml](https://2namilife.github.io/onepick/sitemap.xml): 검색엔진용 URL 목록.
+
+## 카테고리
+
+- [가열식 가습기](https://2namilife.github.io/onepick/#humidifier): 겨울 건조·위생. 4L급 2종.
+- [저전자파 전기요·탄소매트](https://2namilife.github.io/onepick/#mat): 전기요금·EMF 인증. 싱글 2종.
+- [무선 이어폰](https://2namilife.github.io/onepick/#earbuds): 아이폰·갤럭시 생태계별 선택.
+- [경량 무선 게이밍 마우스](https://2namilife.github.io/onepick/#mouse): 54~60g, 8,000Hz.
+
+## 제품 요약
+
+- 조지루시 EE-DVH35K — 가열식 가습기, 4.0L, 370mL/h, 680W, 약 32dB, 2.8kg. 일체형 내솥·구연산 세척. 약 28만원. 조용한 침실용.
+- 르젠 LZHD-H590 — 가열식 가습기, 4.0L 316 스테인리스 분리 내솥, 510mL/h, 800W(150~400W), 3.51kg, 리모컨·1% 습도·7시간 타이머. 약 21만원. 넓은 방·세척 편의.
+- 보국전자 BKB-1625S — 탄소열선 전기요, 싱글 100×180cm, 95W, 9단, EMF 인증 표기, 워셔블. 약 7만원.
+- 일월 IW-KM59S-ST — 카본 온열매트, 싱글 90×180cm, 59W, 1~5단, 15시간 자동 꺼짐, 전자파적합등록 R-R-UTe-IWGML-KM59S. 3만 4천~5만원.
+- Apple AirPods Pro 3 — 완전무선, H2, ANC 8시간·케이스 24시간, IP57, 5.55g, 심박 측정·실시간 번역·청력 기능(아이폰 전용). 출고가 369,000원, 최저 27만원대.
+- 삼성전자 Galaxy Buds3 Pro (SM-R630N) — 완전무선, ANC 6시간·케이스 26시간(ANC 켬), IP57, 5.4g, 24비트 Hi-Fi·SSC 울트라(갤럭시 전용). 출고가 319,000원, 최저 21만원대.
+- 로지텍 G PRO X SUPERLIGHT 2 (MR0097) — 무선 마우스, 60g, HERO 2 44,000 DPI·888 IPS, 최대 8,000Hz, 95시간, LIGHTFORCE 스위치, POWERPLAY 2 호환. 14만~17만원대.
+- Razer Viper V3 Pro — 무선 마우스, 54g, Focus Pro 35K 35,000 DPI·750 IPS, 최대 8,000Hz(HyperPolling 동글 동봉), 95시간, 프로그래밍 가능한 8개 컨트롤. 14만~19만원대.
+
+## 자주 묻는 질문
+
+- 가열식 vs 초음파: 가열식은 위생 관리가 단순하지만 680~800W, 초음파는 20~30W지만 세척이 잦습니다.
+- 전기요 EMF: 소비자원 시험 10종 모두 전자파·감전 기준 적합. EMF 인증은 전기장 10V/m·자기장 2mG 이하 민간 인증입니다.
+- 이어폰: 아이폰이면 AirPods Pro 3, 갤럭시면 Buds3 Pro. 교차 OS에서는 기능·코덱이 제한됩니다.
+- 마우스: 저감도 FPS는 54g, 손목 위주 고감도는 형태가 우선. 8,000Hz는 240Hz 이상 모니터에서 체감됩니다.
+- 가습기 전기요금: 400W·하루 8시간·30일 = 96kWh, 약 11,500~20,600원(누진 단계에 따라).
+
+## 운영 메모
+
+- 제품 이미지는 사용하지 않았습니다(제조사·판매처 이미지 저작권 확인 전).
+- `products.json`의 `affiliate_links` 값과 HTML의 `YOUR_COUPANG_PARTNERS_LINK`, `YOUR_NAVER_CONNECT_LINK`는 운영자가 파트너스 승인 후 실제 링크로 교체합니다.
+- 문의: 사이트 운영자
