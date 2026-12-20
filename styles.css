@@ -515,6 +515,15 @@ tbody tr:hover { background: #fcfcfe; }
 .btn-coupang:hover { background: var(--coupang-dark); }
 .btn-naver { background: var(--naver); }
 .btn-naver:hover { background: var(--naver-dark); }
+.btn.is-pending,
+.btn[aria-disabled="true"] {
+  background: #E4E7EC;
+  color: #667085;
+  cursor: default;
+  box-shadow: none;
+}
+.btn.is-pending:hover,
+.btn[aria-disabled="true"]:hover { background: #E4E7EC; color: #667085; transform: none; }
 .sources {
   margin-top: 14px;
   color: var(--muted);

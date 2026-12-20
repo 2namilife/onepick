@@ -16,7 +16,7 @@
 | `index.html` | 비교 페이지 본문. 표·제품 카드·FAQ·JSON-LD |
 | `styles.css` | 디자인 (모바일/PC 반응형) |
 | `script.js` | 헤더 그림자, 플레이스홀더 링크 안내 (없어도 동작) |
-| `products.json` | AI·에이전트용 제품 데이터 8종 |
+| `products.json` | AI·에이전트용 제품 데이터 11종 (가전 8종 + 유산균 3종) |
 | `llms.txt` | AI 안내문 (사이트 목적·카테고리·제품 요약) |
 | `robots.txt` | 검색엔진·AI 크롤러 허용 |
 | `sitemap.xml` | 검색엔진용 URL 목록 |

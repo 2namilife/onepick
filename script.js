@@ -15,10 +15,26 @@
   // 제휴 링크 플레이스홀더가 남아 있으면 이동하지 않고 안내만 띄운다.
   // 링크를 실제 주소로 바꾸면 이 동작은 자동으로 사라진다.
   document.addEventListener("click", function (event) {
-    var link = event.target.closest ? event.target.closest("a[href^='YOUR_']") : null;
+    var link = event.target.closest ? event.target.closest("a[href^='YOUR_'], a[href='']") : null;
     if (!link) return;
     event.preventDefault();
     showToast("이 제품의 구매 링크를 준비 중입니다. 곧 판매처로 연결됩니다.");
+  });
+
+  // 아직 제휴 링크가 없는 상품의 '링크 준비 중' 버튼: 이동하지 않고 안내만 띄운다.
+  function pendingTarget(event) {
+    return event.target.closest ? event.target.closest("[data-pending='true']") : null;
+  }
+  document.addEventListener("click", function (event) {
+    if (!pendingTarget(event)) return;
+    event.preventDefault();
+    showToast("이 제품의 제휴 링크를 준비 중입니다. 링크가 발급되면 바로 연결됩니다.");
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    if (!pendingTarget(event)) return;
+    event.preventDefault();
+    showToast("이 제품의 제휴 링크를 준비 중입니다. 링크가 발급되면 바로 연결됩니다.");
   });
 
   var toastTimer = null;

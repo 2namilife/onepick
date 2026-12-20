@@ -1,7 +1,7 @@
 # onepick — 스펙픽 (SpecPick)
 
-디지털·계절가전 8종(가열식 가습기·저전자파 전기요·무선 이어폰·경량 게이밍 마우스)을
-2026년 12월 판매가와 제조사 공개 스펙으로 비교하는 한국어 정적 사이트입니다.
+디지털·계절가전 8종(가열식 가습기·저전자파 전기요·무선 이어폰·경량 게이밍 마우스)과
+유산균·프로바이오틱스 3종, 모두 11종을 2026년 12월 판매가와 제조사 공개 스펙으로 비교하는 한국어 정적 사이트입니다.
 
 - 공개 주소: <https://2namilife.github.io/onepick/>
 - AI·검색엔진용 데이터: [`products.json`](products.json), [`llms.txt`](llms.txt), [`sitemap.xml`](sitemap.xml)
@@ -14,7 +14,7 @@
 | `index.html` | 비교표·제품 카드·FAQ·Schema.org JSON-LD |
 | `styles.css` | 모바일/PC 반응형 디자인 |
 | `script.js` | 헤더 그림자, 구매 링크 준비 안내 |
-| `products.json` | 제품 데이터 8종 (스펙·가격·장단점·제휴 링크 필드) |
+| `products.json` | 제품 데이터 11종 (스펙·가격·장단점·제휴 링크 필드) |
 | `llms.txt` | AI 에이전트용 사이트 안내문 |
 | `robots.txt` · `sitemap.xml` | 크롤러 허용 설정 · URL 목록 |
 | `404.html` · `favicon.svg` | 없는 주소 안내 · 아이콘 |
