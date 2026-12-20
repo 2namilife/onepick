@@ -13,6 +13,7 @@
     {
       "id": "heated-humidifier",
       "name": "가열식 가습기",
+      "url": "https://2namilife.github.io/onepick/heated-humidifier/",
       "question": "겨울 건조할 때 위생 걱정 없이 쓸 가열식 가습기는?",
       "picks": [
         "zojirushi-ee-dvh35k",
@@ -22,6 +23,7 @@
     {
       "id": "low-emf-electric-mat",
       "name": "저전자파 전기요·탄소매트",
+      "url": "https://2namilife.github.io/onepick/low-emf-electric-mat/",
       "question": "전기요금과 전자파를 함께 낮춘 전기요는?",
       "picks": [
         "bugok-bkb-1625s",
@@ -31,6 +33,7 @@
     {
       "id": "wireless-earbuds",
       "name": "무선 이어폰",
+      "url": "https://2namilife.github.io/onepick/wireless-earbuds/",
       "question": "에어팟 프로 3와 갤럭시 버즈3 FE 중 내 폰에 맞는 것은?",
       "picks": [
         "apple-airpods-pro-3",
@@ -40,6 +43,7 @@
     {
       "id": "gaming-mouse",
       "name": "경량 무선 게이밍 마우스",
+      "url": "https://2namilife.github.io/onepick/gaming-mouse/",
       "question": "지슈라2와 바이퍼 V3 프로, FPS에 더 맞는 것은?",
       "picks": [
         "logitech-g-pro-x-superlight-2",
@@ -49,6 +53,7 @@
     {
       "id": "probiotics",
       "name": "유산균·프로바이오틱스",
+      "url": "https://2namilife.github.io/onepick/probiotics/",
       "question": "가성비 유산균부터 100억 CFU 캡슐까지, 나에게 맞는 유산균은?",
       "picks": [
         "lactofit-gold",

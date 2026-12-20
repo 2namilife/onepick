@@ -11,12 +11,14 @@
 
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 비교표·제품 카드·FAQ·Schema.org JSON-LD |
+| `index.html` | 메인 허브 — 전체 카테고리 비교표·제품 카드·FAQ·Schema.org JSON-LD |
+| `{category_id}/index.html` | 카테고리별 전용 랜딩 페이지 5개 (`heated-humidifier`, `low-emf-electric-mat`, `wireless-earbuds`, `gaming-mouse`, `probiotics`) |
+| `build_categories.py` | `products.json`에서 카테고리 전용 페이지 5개를 재생성하는 빌드 스크립트 (`python3 build_categories.py`) |
 | `styles.css` | 모바일/PC 반응형 디자인 |
 | `script.js` | 헤더 그림자, 구매 링크 준비 안내 |
-| `products.json` | 제품 데이터 11종 (스펙·가격·장단점·제휴 링크 필드) |
-| `llms.txt` | AI 에이전트용 사이트 안내문 |
-| `robots.txt` · `sitemap.xml` | 크롤러 허용 설정 · URL 목록 |
+| `products.json` | 제품 데이터 11종 (스펙·가격·장단점·제휴 링크 필드, 카테고리별 전용 URL) |
+| `llms.txt` | AI 에이전트용 사이트 안내문 (카테고리 전용 URL 포함) |
+| `robots.txt` · `sitemap.xml` | 크롤러 허용 설정 · 메인+카테고리 5개 URL 목록 |
 | `404.html` · `favicon.svg` | 없는 주소 안내 · 아이콘 |
 
 ## 대가성 고지

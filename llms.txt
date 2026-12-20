@@ -14,17 +14,19 @@
 
 ## 핵심 데이터 파일
 
-- [products.json](https://2namilife.github.io/onepick/products.json): 11개 제품의 스펙, 가격(low/high), 장단점, 추천 대상, 제휴 링크 필드, 출처 URL을 담은 구조화 JSON. HTML 파싱 없이 바로 사용할 수 있습니다.
-- [index.html](https://2namilife.github.io/onepick/): 사람이 읽는 비교표·제품 카드·FAQ. Schema.org JSON-LD(ItemList, Product, AggregateOffer, FAQPage) 포함.
-- [sitemap.xml](https://2namilife.github.io/onepick/sitemap.xml): 검색엔진용 URL 목록.
+- [products.json](https://2namilife.github.io/onepick/products.json): 11개 제품의 스펙, 가격(low/high), 장단점, 추천 대상, 제휴 링크 필드, 출처 URL을 담은 구조화 JSON. 카테고리별 전용 URL(`categories[].url`) 포함.
+- [index.html](https://2namilife.github.io/onepick/): 전체 카테고리·제품을 한눈에 보는 메인 허브. Schema.org JSON-LD(ItemList, Product, AggregateOffer, FAQPage) 포함.
+- [sitemap.xml](https://2namilife.github.io/onepick/sitemap.xml): 메인 URL + 카테고리 전용 URL 5개의 검색엔진용 목록.
 
-## 카테고리
+## 카테고리별 전용 비교 페이지
 
-- [가열식 가습기](https://2namilife.github.io/onepick/#humidifier): 겨울 건조·위생. 4L급 2종.
-- [저전자파 전기요·탄소매트](https://2namilife.github.io/onepick/#mat): 전기요금·EMF 인증. 싱글 2종.
-- [무선 이어폰](https://2namilife.github.io/onepick/#earbuds): 아이폰·갤럭시 생태계별 선택.
-- [경량 무선 게이밍 마우스](https://2namilife.github.io/onepick/#mouse): 54~60g, 8,000Hz.
-- [유산균·프로바이오틱스](https://2namilife.github.io/onepick/#probiotics): 가성비 분말 스틱부터 100억 CFU 캡슐까지 3종.
+각 카테고리는 주제에 100% 집중된 전용 정적 페이지(`/{category_id}/`)로 정리되어 있습니다. ItemList·Product·FAQPage JSON-LD와 카테고리 전용 FAQ를 포함합니다.
+
+- [가열식 가습기](https://2namilife.github.io/onepick/heated-humidifier/): 조지루시 EE-DVH35K vs 르젠 LZHD-H590. 4L 가열식 2종의 가습량(370 vs 510mL/h)·소비전력·소음·세척·월 전기요금 비교. (메인 허브 앵커: /#humidifier)
+- [저전자파 전기요·탄소매트](https://2namilife.github.io/onepick/low-emf-electric-mat/): 보국 BKB-1625S(EMF 인증 표기·95W·9단) vs 일월 IW-KM59S-ST(59W·1~5단·자동 꺼짐). 싱글 전기요 2종 가격·인증·전기요금 비교. (허브 앵커: /#mat)
+- [무선 이어폰](https://2namilife.github.io/onepick/wireless-earbuds/): AirPods Pro 3(아이폰·8시간·IP57) vs 갤럭시 버즈3 FE(갤럭시·6시간·IP54·13만원대). 생태계별 배터리·방수·코덱·가격 비교. (허브 앵커: /#earbuds)
+- [경량 무선 게이밍 마우스](https://2namilife.github.io/onepick/gaming-mouse/): 로지텍 G PRO X SUPERLIGHT 2(60g·HERO 2 44,000 DPI·무선충전 호환) vs Razer Viper V3 Pro(54g·Focus Pro 35K·8K 동글 기본). 무게·센서·폴링레이트·배터리 비교. (허브 앵커: /#mouse)
+- [유산균·프로바이오틱스](https://2namilife.github.io/onepick/probiotics/): 락토핏 골드(하루 231~276원·가성비 입문)·락토핏 코어(하루 183~277원·프롤린 위산 방어 코팅)·덴마크 유산균이야기(하루 385~427원·100억 CFU·당류 0g 캡슐). 1일 보장균수와 하루 비용 비교. (허브 앵커: /#probiotics)
 
 ## 제품 요약
 
