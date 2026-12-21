@@ -36,7 +36,7 @@ FOOTER_HTML = """<footer class="site-footer">
     <div class="footer-top">
       <div>
         <p class="brand-name">스펙픽</p>
-        <p class="footer-desc">2026년 12월 기준 실제 판매가와 제조사 공개 스펙으로 비교한 디지털·계절가전·유산균 가이드.</p>
+        <p class="footer-desc">2026년 12월 기준 실제 판매가와 제조사 공개 스펙으로 비교한 디지털·계절가전·유산균·오메가3 가이드.</p>
       </div>
       <nav class="footer-nav" aria-label="바닥글 메뉴">
         <a href="../">전체 비교</a>
@@ -45,6 +45,7 @@ FOOTER_HTML = """<footer class="site-footer">
         <a href="../wireless-earbuds/">이어폰</a>
         <a href="../gaming-mouse/">마우스</a>
         <a href="../probiotics/">유산균</a>
+        <a href="../omega3/">오메가3</a>
         <a href="../products.json">products.json</a>
         <a href="../llms.txt">llms.txt</a>
       </nav>
@@ -139,6 +140,26 @@ PRODUCT_DISPLAY = {
             "price_short": "23,300~69,300원",
             "specs": [("제형", "식물성 캡슐(1일 1캡슐)"), ("구성", "60캡슐(2개월분) · 링크 3개(180캡슐)"), ("링크 가격", "쿠팡 60캡슐 23,300원 · 네이버 3개 65,300원(+배송 4,000원)"), ("하루 비용", "약 385~427원"), ("보장균수", "100억 CFU"), ("균주", "LGG® + BB-12®"), ("캡슐", "170mg 초소형"), ("탄수화물", "0g·당류 0g(0kcal)")],
             "table": ["덴마크 유산균이야기 (쿠팡 60캡슐·네이버 3개)", "23,300~69,300원 (385~427원)", "100억 CFU", "170mg 식물성 캡슐", "LGG®+BB-12®·당류 0g", "고함량 캡슐"],
+        },
+    },
+    "omega3": {
+        "promega-rtg-omega3-vitd": {
+            "card_brand": "종근당건강 · 프로메가 알티지 오메가3 비타민D (링크 6개)",
+            "price_short": "23,000~48,000원",
+            "specs": [("제형", "rTG 장용성 캡슐(1일 2캡슐)"), ("구성", "430mg×60캡슐(30일분) · 링크 6개"), ("EPA+DHA", "500mg (1일 2캡슐)"), ("비타민", "비타민D 10µg · E 11mg"), ("하루 비용", "약 267~300원"), ("링크 가격", "네이버 6개 48,000원 · 3개 23,000원(+배송 4,000원)")],
+            "table": ["프로메가 알티지 오메가3 비타민D (링크 6개)", "23,000~48,000원 (267~300원)", "500mg (1일 2캡슐)", "rTG 장용성 캡슐", "비타민D 10µg · 비타민E 11mg", "가성비·비타민D 동시"],
+        },
+        "koreaeundan-plant-rtg-memory": {
+            "card_brand": "고려은단 · 식물성 퓨어 알티지 오메가3 기억력+ (링크 3개)",
+            "price_short": "15,100~52,500원",
+            "specs": [("제형", "식물성 rTG 캡슐(1일 2캡슐)"), ("구성", "600mg×60캡슐(30일분) · 링크 3개"), ("EPA+DHA", "900mg (DHA 600mg 이상)"), ("원료", "미세조류(100% 식물성·비건)"), ("기능성", "기억력 개선 포함 4중"), ("하루 비용", "약 499~583원")],
+            "table": ["고려은단 식물성 기억력+ (링크 3개)", "15,100~52,500원 (499~583원)", "900mg (DHA 600mg+)", "식물성 rTG 캡슐", "미세조류·4중 기능성", "고함량·식물성"],
+        },
+        "drlin-supercritical-rtg-omega3": {
+            "card_brand": "닥터린 · 초임계 알티지(rTG) 오메가3 (링크 5박스)",
+            "price_short": "7,950~51,500원",
+            "specs": [("제형", "초임계 rTG 캡슐(1일 1캡슐)"), ("구성", "1,025mg×30캡슐(30일분) · 링크 5박스"), ("EPA+DHA", "600mg (1일 1캡슐)"), ("비타민", "비타민D 10µg · E 11mg"), ("추출", "초임계 CO2(무용매)"), ("하루 비용", "약 265~373원")],
+            "table": ["닥터린 초임계 rTG (링크 5박스)", "7,950~51,500원 (265~373원)", "600mg (1일 1캡슐)", "초임계 rTG 캡슐", "1일 1캡슐·비타민D 10µg", "하루 1캡슐 입문"],
         },
     },
 }
@@ -282,6 +303,31 @@ CATEGORY_CONFIG = {
         "note_title": "보장균수와 하루 비용, 숫자로 보면",
         "note_html": "<strong>보장균수</strong>는 유통기한까지 살아 있음을 제조사가 보장한 균수로, 만들 때 넣은 투입균수와 다릅니다. 식약처의 하루 섭취 기준은 1억~100억 CFU이고, 이 비교 3종은 하루 20억~100억 CFU입니다. 2026년 12월 21일 등록 링크 기준으로 락토핏 골드는 하루 약 <strong>231~276원</strong>, 락토핏 코어는 약 <strong>183~277원</strong>, 덴마크 유산균이야기는 약 <strong>385~427원</strong>입니다. 다나와·에누리 기준 50포 단품 최저가(하루 약 164~231원)도 있지만, 사이트의 쿠팡·네이버 링크는 80·120포 대용량 구성으로 연결됩니다. 락토핏 골드·코어에는 아연 2.55mg이 들어 있어 아연이 든 종합비타민과 중복되는지 확인하세요. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.",
         "faq_order": [5, 6, 7, 8],
+    },
+    "omega3": {
+        "num": "06",
+        "anchor": "omega3",
+        "nav_label": "오메가3",
+        "headline": "오메가3 3종,<br class=\"br-mobile\"> 함량과 하루 비용으로 고르세요.",
+        "title": "오메가3 추천 비교 2026 — 프로메가 비타민D·고려은단 기억력+ vs 닥터린 초임계 rTG | 스펙픽",
+        "description": "2026년 12월 21일 등록 링크 실제가 기준으로 종근당 프로메가 알티지 오메가3 비타민D, 고려은단 식물성 퓨어 알티지 오메가3 기억력+, 닥터린 초임계 알티지 오메가3 3종을 비교합니다. 1일 EPA+DHA 500~900mg, 캡슐 크기, 추출 방식, 하루 비용(267~583원)까지 한눈에.",
+        "og_title": "오메가3 추천 비교 2026 — 프로메가 비타민D·고려은단 기억력+ vs 닥터린 초임계 rTG",
+        "og_description": "하루 약 267~583원, EPA+DHA 500~900mg. 프로메가 비타민D·고려은단 기억력+·닥터린 초임계 rTG를 실제 등록 링크 가격으로 비교.",
+        "twitter_title": "오메가3 3종 비교 2026 — 스펙픽",
+        "twitter_description": "프로메가 비타민D·고려은단 기억력+·닥터린 초임계 rTG의 EPA+DHA, 추출 방식, 하루 비용 비교.",
+        "lede_html": "가성비 rTG부터 900mg 식물성 rTG, 초임계 1일 1캡슐까지 <strong>오메가3·rTG 3종</strong>을 골라 제조사 공개 사양과 2026년 12월 21일 등록 링크의 실제 판매가로 비교했습니다. 1일 EPA+DHA 함량과 하루 비용을 먼저 보세요.",
+        "chips": ["가격 확인 2026. 12. 21", "오메가3 3종", "등록 제휴 링크 실제가 기준"],
+        "answer_html": "<strong>한 줄 답:</strong> 하루 300원 이하 가성비와 비타민D까지 챙기려면 <strong>프로메가 알티지 오메가3 비타민D</strong>(네이버 6개 48,000원, 하루 약 267원), 생선 어유 대신 식물성·900mg 고함량·기억력 개선 기능성은 <strong>고려은단 기억력+</strong>(하루 약 499~583원), 하루 1캡슐 초임계 rTG로 시작하려면 <strong>닥터린 초임계 알티지 오메가3</strong>(하루 약 265~373원)입니다. 오메가3는 제품명이 아니라 1일 기준 'EPA+DHA 합계'와 '하루 비용'을 먼저 보세요.",
+        "verdict": [
+            {"cat": "가성비·비타민D까지 (하루 약 267원)", "href": "#promega-rtg-omega3-vitd", "pick": "프로메가 비타민D", "detail": "EPA+DHA 500mg · 비타민D 10µg · 장용성"},
+            {"cat": "식물성·900mg·기억력 개선", "href": "#koreaeundan-plant-rtg-memory", "pick": "고려은단 기억력+", "detail": "EPA+DHA 900mg · 미세조류 100% 식물성"},
+            {"cat": "하루 1캡슐 초임계 입문", "href": "#drlin-supercritical-rtg-omega3", "pick": "닥터린 초임계 rTG", "detail": "EPA+DHA 600mg · 비타민D · 1일 1캡슐"},
+        ],
+        "table_caption": "오메가3·rTG 3종 비교 (등록 링크 가격 2026-12-21 확인)",
+        "table_columns": ["모델", "가격대 (하루 비용)", "1일 EPA+DHA", "제형·추출", "핵심 특징", "한 줄 평가"],
+        "note_title": "EPA·DHA 함량과 하루 비용, 숫자로 보면",
+        "note_html": "<strong>EPA+DHA 함량</strong>은 캡슐 한 알의 무게가 아니라 1일 섭취량 기준 합계입니다. 식약처 기능성 기준은 혈중 중성지질 개선·혈행 개선 EPA+DHA 500~2,000mg, 건조한 눈 개선 600~2,240mg, 기억력 개선 900~2,000mg입니다. 2026년 12월 21일 등록 링크 기준 1일 비용은 프로메가 비타민D가 약 <strong>267~300원</strong>(네이버 6개 48,000원·3개 23,000원+배송 4,000원), 고려은단 기억력+가 약 <strong>499~583원</strong>(쿠팡 3개 44,900원·네이버 3개 52,500원), 닥터린 초임계 rTG가 약 <strong>265~373원</strong>(쿠팡 1개 7,950~11,200원·네이버 5박스 51,500원)입니다. rTG는 흡수 형태, 초임계는 CO2 저온 추출 방식, 식물성은 미세조류 원료를 뜻합니다. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.",
+        "faq_order": [9, 10, 11, 8],
     },
 }
 
@@ -519,7 +565,7 @@ def render_header_nav(current_id):
 
 def render_cat_switch(current_id):
     items = [
-        f'<li class="all-link"><a href="../">전체 5개 카테고리·제품 11종 한눈에 보기 <small>메인 허브로 이동</small></a></li>'
+        f'<li class="all-link"><a href="../">전체 {len(CATEGORY_CONFIG)}개 카테고리·제품 {len(data["products"])}종 한눈에 보기 <small>메인 허브로 이동</small></a></li>'
     ]
     for cid, cat in CATEGORY_CONFIG.items():
         name = categories_by_id[cid]["name"]
@@ -666,7 +712,7 @@ def render_page(cat_id, cat):
       <ul class="data-links">
         <li>
           <a href="../products.json"><code>/products.json</code></a>
-          <span>11개 제품의 스펙·가격·추천 대상·제휴 링크·출처를 담은 JSON</span>
+          <span>{len(data['products'])}개 제품의 스펙·가격·추천 대상·제휴 링크·출처를 담은 JSON</span>
         </li>
         <li>
           <a href="../llms.txt"><code>/llms.txt</code></a>
