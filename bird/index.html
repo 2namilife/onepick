@@ -69,6 +69,9 @@
   .url-list code { font-size:15px; }
   .note { background:var(--amber-bg); border:1px solid var(--amber-line); border-radius:10px;
     padding:10px 12px; font-size:14px; margin-top:12px; }
+  .styleguide { background:#F5F8FF; border:1px solid #C7D8FF; border-radius:12px; padding:12px 14px; margin:12px 0 4px; }
+  .styleguide h3 { font-size:16px; margin:0 0 4px; color:var(--blue); }
+  .styleguide ul.check li { border-bottom:1px solid #DBE6FF; font-size:14.5px; }
   footer { color:var(--sub); font-size:12px; text-align:center; margin-top:22px; }
   @media (max-width:560px) {
     body { font-size:15px; }
@@ -101,12 +104,26 @@
 <section id="howto">
   <h2><span class="step">0</span> 버드에게 붙여넣는 한 줄</h2>
   <p class="hint">원재님이 버드 채팅에 아래 한 줄을 붙여넣으면 이 페이지를 읽고 1~5단계를 순서대로 처리합니다.</p>
-  <pre class="copy" id="bird-command">https://2namilife.github.io/onepick/bird/ 페이지를 읽고, 위 작업 규칙을 지켜 섹션 1~5 순서대로 처리해 줘. 블로그 글은 임시저장까지만 하고 발행하지 마. 불확실하거나 지원되지 않는 건 "확인 불가: 이유"로 보고해.</pre>
+  <pre class="copy" id="bird-command">https://2namilife.github.io/onepick/bird/ 페이지를 읽고, 위 작업 규칙을 지켜 섹션 1~5 순서대로 처리해 줘. 블로그 글은 임시저장까지만 하고 발행하지 마. 섹션 1 서식 꾸미기 가이드까지 스마트에디터로 적용하고, 불확실하거나 지원되지 않는 건 "확인 불가: 이유"로 보고해.</pre>
 </section>
 
 <section id="s1">
   <h2><span class="step">1</span> 최신 블로그 원고 — 2026-12-23 겨울 보습 크림 3종</h2>
   <p class="hint">아래 원고는 <code>docs/blog-draft-2026-12-23.txt</code> 원문입니다. <strong>한 글자도 바꾸지 말고</strong> 그대로 네이버 블로그에 붙여넣고 <strong>임시저장</strong>까지만 합니다. 비교표 이미지는 섹션 2 이미지를 원고의 "(여기에 비교표 이미지 …)" 줄 위치에 넣습니다.</p>
+  <div class="styleguide" id="style-guide">
+    <h3>🎨 블로그 서식 꾸미기 가이드 (네이버 스마트에디터 기준 · 밝고 편안한 톤)</h3>
+    <p class="hint">원고 원문의 글자·숫자·링크는 그대로 두고, 아래 <strong>서식만</strong> 스마트에디터에서 직접 적용합니다. 전체적으로 흰색처럼 밝고 편안하고 부드러운 느낌을 유지합니다.</p>
+    <ul class="check">
+      <li><strong>글씨체</strong>: <strong>나눔고딕</strong> 또는 <strong>기본 고딕</strong> (전체 통일, 가독성 우선)</li>
+      <li><strong>제목 / Q. 소제목</strong>: <strong>소제목(제목2) 크기 + 굵게</strong>, 앞에 <strong>짧은 구분선 1개</strong></li>
+      <li><strong>도입부 3줄 핵심 결론 · 주의사항 · 대가성 문구</strong>: <strong>인용구 박스</strong>(심플한 세로선/배경 박스)</li>
+      <li><strong>핵심 수치</strong>(<code>100ml당 단가</code>, <code>대표 가격</code>, <code>추천 포인트</code> 키워드 1~2개): <strong>굵게 + 차분한 블루(<code>#2563EB</code>) 강조</strong> — 형광펜·빨간색 남발 금지</li>
+      <li><strong>제품 섹션 사이</strong>: <strong>얇은 구분선</strong></li>
+      <li><strong>제휴 링크</strong>(<code>naver.me</code> / <code>link.coupang.com</code>): 꾸미지 말고 <strong>단독 줄 일반 링크 그대로</strong> (클릭·미리보기 깨짐 방지)</li>
+      <li><strong>안전장치(필수)</strong>: 스마트에디터에서 직접 서식 버튼을 못 누르면 <strong><code>[굵게]</code>, <code>**</code>, <code>[인용구]</code> 같은 임시 기호를 본문에 절대 남기지 말고</strong> 깔끔한 순수 텍스트로 임시저장한 뒤 <code>"확인 불가: 에디터 서식 직접 적용 미지원"</code>으로 보고합니다.</li>
+    </ul>
+  </div>
+
   <div class="label">📋 원고 원문 (제목 · 본문 · 링크 · 대가성 문구 · 해시태그 포함)</div>
   <pre id="blog-draft">제목: 2026 겨울 보습 크림 추천 비교 3종 (피지오겔 DMT vs 토리든 다이브인 vs 에스트라 아토베리어365) 100ml당 가격 정리
 
@@ -258,17 +275,22 @@ https://2namilife.github.io/onepick/skincare/
 
 <section id="s4">
   <h2><span class="step">4</span> 네이버 클립 복붙 세트</h2>
-  <p class="hint">클립 본문과 해시태그(최대 5개)는 <code>downloads/onepick-clip-skincare-v12-20261223-copy.txt</code> 원문입니다. 한 글자도 바꾸지 말고 그대로 사용합니다.</p>
+  <p class="hint">클립 본문과 해시태그(최대 5개)는 <code>downloads/onepick-clip-skincare-v13-20261223-copy.txt</code> 원문입니다. 한 글자도 바꾸지 말고 그대로 사용합니다. (v13: 맞춤 오프닝 + 제품마다 강점 1~2개 → 100ml당 가격 1번 + 자체 제작 BGM −22dB)</p>
 
   <div class="label">📋 클립 본문 + 해시태그 5개 (그대로 복사)</div>
-  <pre class="copy" id="clip-copy">혹시 겨울 보습 크림 살 생각 있으셨나요? 기준은 100ml당 가격입니다.
-쿠팡 기준 토리든 다이브인 수딩 크림 100ml 14,050원, 피지오겔 DMT 페이셜 크림 150ml 21,880원(100ml당 14,587원), 에스트라 아토베리어365 크림 80ml 27,970~28,500원. 네이버 3개 기획 240ml 68,800원은 100ml당 28,667원입니다.
-비교표와 실제 가격은 블로그 글 &#x27;2026 겨울 보습 크림 추천 비교 3종&#x27;에서 확인하세요. (쿠팡·네이버 제휴 링크 포함, 가격 비교 참고용)
+  <pre class="copy" id="clip-copy">요즘 찬바람에 얼굴 당기지 않으세요? 겨울 보습 크림 3종, 강점부터 볼게요.
+피지오겔 DMT: 무향·무알코올 저자극, 최대 72시간 장벽 보습, 100ml당 14,587원(쿠팡 150ml 기준)
+토리든 다이브인: 저분자 히알루론산 수분 진정, 산뜻한 튜브형, 100ml당 14,050원(쿠팡 100ml)
+에스트라 아토베리어365: 고밀도 세라마이드 캡슐, 민감성 장벽 케어, 100ml당 28,667원(네이버 3개 기획 기준)
+비교표와 가격은 블로그 글 &#x27;2026 겨울 보습 크림 추천 비교 3종&#x27;에서 확인하세요. (제휴 링크 포함)
 #겨울보습크림 #보습크림추천 #피지오겔DMT #토리든다이브인 #에스트라아토베리어365</pre>
 
   <div class="label">🎬 영상 파일</div>
   <dl class="kv">
-    <dt>파일</dt><dd><code>downloads/onepick-clip-skincare-v12-20261223.mp4</code> (1080×1920 · 30fps · H.264+AAC · 35.30초 · 3.56MB)</dd>
+    <dt>파일</dt><dd><code>downloads/onepick-clip-skincare-v13-20261223.mp4</code> (1080×1920 · 30fps · H.264+AAC 192k 48kHz · 35.20초 · 3.63MB)</dd>
+    <dt>음성</dt><dd><code>ko-kr-assistant-3</code> 단 1회 통생성 (F0 중앙 222.9 Hz · 평균 239.6 Hz · 35.19초)</dd>
+    <dt>BGM</dt><dd><code>downloads/onepick-bgm-soft-piano.mp3</code> (자체 제작 순수 인스트루멘탈 · 음성보다 −22.0 dB · 0.8초 페이드인 · 1.5초 페이드아웃)</dd>
+    <dt>음량</dt><dd>스테레오 −17.5 LUFS · True Peak −3.8 dBFS · Flat factor 0</dd>
     <dt>해시태그</dt><dd>#겨울보습크림 #보습크림추천 #피지오겔DMT #토리든다이브인 #에스트라아토베리어365</dd>
   </dl>
 
