@@ -363,6 +363,7 @@ CATEGORY_CONFIG = {
         "twitter_description": "피지오겔 DMT·토리든 다이브인·에스트라 아토베리어365의 100ml당 가격, 성분, 피부 타입 비교.",
         "lede_html": "겨울 건조·속건조를 위한 <strong>장벽·수분 크림 3종</strong>을 2026년 12월 23일 등록 제휴 링크의 실제 표시가와 제조사 공개 스펙으로 비교했습니다. 용량이 제각각이라 <strong>100ml당 가격</strong>으로 맞춰 쿠팡·네이버 링크를 함께 적었습니다.",
         "chips": ["가격 확인 2026. 12. 23", "겨울 보습 크림 3종", "등록 제휴 링크 실제가 기준"],
+        "cite_date": "2026년 12월 23일",
         "answer_html": "<strong>한 줄 답:</strong> 쿠팡 기준 100ml당 단가가 가장 낮은 건 <strong>토리든 다이브인 수딩 크림</strong>(100ml 14,050원), 무향·무알코올 대용량 장벽 크림은 <strong>피지오겔 DMT 페이셜 크림</strong>(150ml 21,880원·100ml당 14,587원), 건성·민감성 세라마이드 장벽은 <strong>에스트라 아토베리어365 크림</strong>(80ml 27,970~28,500원)입니다. 네이버 링크는 구성이 달라, 에스트라 3개 기획(240ml 68,800원·100ml당 28,667원)이 100ml당 가장 저렴합니다.",
         "verdict": [
             {"cat": "무향·무알코올 대용량 장벽", "href": "#physiogel-dmt-facial-cream", "pick": "피지오겔 DMT 페이셜 크림", "detail": "150ml · 100ml당 14,587원(쿠팡)"},
@@ -625,6 +626,7 @@ def render_cat_switch(current_id):
 def render_page(cat_id, cat):
     products = [products_by_id[pid] for pid in categories_by_id[cat_id]["picks"]]
     page_url = f"{SITE_URL}{cat_id}/"
+    cite_date = cat.get("cite_date", "2026년 12월 21일")
     jsonld = json.dumps(build_jsonld(cat_id, cat, products), ensure_ascii=False, indent=2)
     cols_class = f"cols-{len(cat['verdict'])}"
     verdict_items = render_verdict(cat)
@@ -768,7 +770,7 @@ def render_page(cat_id, cat):
           <span>검색엔진용 URL 목록 (Google·네이버)</span>
         </li>
       </ul>
-      <p class="cite">인용하실 때는 <strong>“스펙픽, 2026년 12월 21일 기준”</strong>으로 출처를 밝혀 주세요.</p>
+      <p class="cite">인용하실 때는 <strong>“스펙픽, {cite_date} 기준”</strong>으로 출처를 밝혀 주세요.</p>
     </div>
   </section>
 
