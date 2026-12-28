@@ -106,9 +106,9 @@ PRODUCT_DISPLAY = {
         },
         "ilwon-iw-km59s-st": {
             "card_brand": "일월 · IW-KM59S-ST",
-            "price_short": "3.4만~5만원",
+            "price_short": "약 3만 4천원",
             "specs": [("크기", "90×180cm"), ("소비전력", "59W"), ("온도", "1~5단"), ("자동 꺼짐", "15시간"), ("세탁", "드럼세탁"), ("인증", "KC·전자파등록")],
-            "table": ["일월 IW-KM59S-ST", "3.4만~5만원", "싱글 90×180cm", "59W · 1~5단", "전자파적합등록·KC", "전기요금·가격 우선"],
+            "table": ["일월 IW-KM59S-ST", "약 3만 4천원", "싱글 90×180cm", "59W · 1~5단", "전자파적합등록·KC", "전기요금·가격 우선"],
         },
     },
     "wireless-earbuds": {
@@ -128,75 +128,75 @@ PRODUCT_DISPLAY = {
     "gaming-mouse": {
         "logitech-g-pro-x-superlight-2": {
             "card_brand": "로지텍 G · MR0097",
-            "price_short": "14만~16만원대",
+            "price_short": "정가 219,000원 · 최저 14만원대",
             "specs": [("무게", "60g"), ("크기", "125×63.5×40mm"), ("센서", "HERO 2 · 44K DPI"), ("폴링", "최대 8,000Hz"), ("배터리", "95시간"), ("보증", "2년")],
-            "table": ["G PRO X SUPERLIGHT 2", "14만~16만원대", "60g", "HERO 2 · 44,000 DPI · 888 IPS", "최대 8,000Hz", "95시간"],
+            "table": ["G PRO X SUPERLIGHT 2", "정가 219,000원 · 최저 14만원대", "60g", "HERO 2 · 44,000 DPI · 888 IPS", "최대 8,000Hz", "95시간"],
         },
         "razer-viper-v3-pro": {
             "card_brand": "Razer · Viper V3 Pro",
-            "price_short": "13만~19만원대",
+            "price_short": "정가 239,000원 · 최저 13만원대",
             "specs": [("무게", "54g"), ("크기", "127.1×63.9×39.9mm"), ("센서", "Focus Pro 35K"), ("폴링", "최대 8,000Hz"), ("배터리", "95시간"), ("컨트롤", "8개")],
-            "table": ["Razer Viper V3 Pro", "13만~19만원대", "54g", "Focus Pro 35K · 35,000 DPI · 750 IPS", "최대 8,000Hz (동글 동봉)", "95시간"],
+            "table": ["Razer Viper V3 Pro", "정가 239,000원 · 최저 13만원대", "54g", "Focus Pro 35K · 35,000 DPI · 750 IPS", "최대 8,000Hz (동글 동봉)", "95시간"],
         },
     },
     "probiotics": {
         "lactofit-gold": {
-            "card_brand": "종근당건강 · 락토핏 생유산균 골드 (링크 80·120포)",
-            "price_short": "18,500~33,100원",
-            "specs": [("제형", "분말 스틱(1일 1포)"), ("구성", "50포(50일분) · 링크 80포(쿠팡)·120포(네이버)"), ("링크 가격", "쿠팡 80포 18,500원 · 네이버 120포 33,100원"), ("보장균수", "20억~40억 CFU"), ("아연", "2.55mg"), ("하루 비용", "약 231~276원"), ("섭취", "물 없이 그대로")],
-            "table": ["락토핏 골드 (쿠팡 80포·네이버 120포)", "18,500~33,100원 (231~276원)", "20억~40억 CFU", "분말 스틱", "아연 2.55mg", "가성비 입문"],
+            "card_brand": "종근당건강 · 락토핏 생유산균 골드 (링크 쿠팡 80포)",
+            "price_short": "18,500원",
+            "specs": [("제형", "분말 스틱(1일 1포)"), ("구성", "50포(50일분) · 링크 상품 쿠팡 80포"), ("링크 가격", "쿠팡 80포 18,500원"), ("보장균수", "20억~40억 CFU"), ("아연", "2.55mg"), ("하루 비용", "약 231원"), ("섭취", "물 없이 그대로")],
+            "table": ["락토핏 골드 (쿠팡 80포)", "18,500원 (231원)", "20억~40억 CFU", "분말 스틱", "아연 2.55mg", "가성비 입문"],
         },
         "lactofit-core": {
-            "card_brand": "종근당건강 · 락토핏 생유산균 코어 (링크 60포·코어맥스 3통)",
-            "price_short": "10,990~49,800원",
-            "specs": [("제형", "분말 스틱(1일 1포)"), ("구성", "60포(60일분) · 링크 60포(쿠팡)·코어맥스 180포(네이버)"), ("링크 가격", "쿠팡 60포 10,990원 · 네이버 코어맥스 3통 49,800원"), ("보장균수", "20억~40억 CFU"), ("코팅", "프롤린 위산 방어"), ("아연", "2.55mg"), ("하루 비용", "약 183~277원")],
-            "table": ["락토핏 코어 (쿠팡 60포·네이버 코어맥스 3통)", "10,990~49,800원 (183~277원)", "20억~40억 CFU (리뉴얼 40억)", "분말 스틱", "프롤린 위산 방어 코팅", "장 도달률 보강"],
+            "card_brand": "종근당건강 · 락토핏 생유산균 코어 (링크 쿠팡 60포)",
+            "price_short": "10,990원",
+            "specs": [("제형", "분말 스틱(1일 1포)"), ("구성", "60포(60일분) · 링크 상품 쿠팡 60포"), ("링크 가격", "쿠팡 60포 10,990원"), ("보장균수", "20억~40억 CFU"), ("코팅", "프롤린 위산 방어"), ("아연", "2.55mg"), ("하루 비용", "약 183원")],
+            "table": ["락토핏 코어 (쿠팡 60포)", "10,990원 (183원)", "20억~40억 CFU (리뉴얼 40억)", "분말 스틱", "프롤린 위산 방어 코팅", "장 도달률 보강"],
         },
         "denps-denmark-probiotics": {
             "card_brand": "덴프스 · 덴마크 유산균이야기 60캡슐",
-            "price_short": "23,300~69,300원",
-            "specs": [("제형", "식물성 캡슐(1일 1캡슐)"), ("구성", "60캡슐(2개월분) · 링크 3개(180캡슐)"), ("링크 가격", "쿠팡 60캡슐 23,300원 · 네이버 3개 65,300원(+배송 4,000원)"), ("하루 비용", "약 385~427원"), ("보장균수", "100억 CFU"), ("균주", "LGG® + BB-12®"), ("캡슐", "170mg 초소형"), ("탄수화물", "0g·당류 0g(0kcal)")],
-            "table": ["덴마크 유산균이야기 (쿠팡 60캡슐·네이버 3개)", "23,300~69,300원 (385~427원)", "100억 CFU", "170mg 식물성 캡슐", "LGG®+BB-12®·당류 0g", "고함량 캡슐"],
+            "price_short": "23,300~28,000원",
+            "specs": [("제형", "식물성 캡슐(1일 1캡슐)"), ("구성", "60캡슐(2개월분) · 링크 60캡슐 1개(쿠팡·네이버)"), ("링크 가격", "쿠팡 60캡슐 23,300~25,630원 · 네이버 1개+배송 28,000원"), ("하루 비용", "약 388~467원"), ("보장균수", "100억 CFU"), ("균주", "LGG® + BB-12®"), ("캡슐", "170mg 초소형"), ("탄수화물", "0g·당류 0g(0kcal)")],
+            "table": ["덴마크 유산균이야기 (쿠팡·네이버 60캡슐 1개)", "23,300~28,000원 (388~467원)", "100억 CFU", "170mg 식물성 캡슐", "LGG®+BB-12®·당류 0g", "고함량 캡슐"],
         },
     },
     "omega3": {
         "promega-rtg-omega3-vitd": {
-            "card_brand": "종근당건강 · 프로메가 알티지 오메가3 비타민D (링크 6개)",
-            "price_short": "23,000~48,000원",
-            "specs": [("제형", "rTG 장용성 캡슐(1일 2캡슐)"), ("구성", "430mg×60캡슐(30일분) · 링크 6개"), ("EPA+DHA", "500mg (1일 2캡슐)"), ("비타민", "비타민D 10µg · E 11mg"), ("하루 비용", "약 267~300원"), ("링크 가격", "네이버 6개 48,000원 · 3개 23,000원(+배송 4,000원)")],
-            "table": ["프로메가 알티지 오메가3 비타민D (링크 6개)", "23,000~48,000원 (267~300원)", "500mg (1일 2캡슐)", "rTG 장용성 캡슐", "비타민D 10µg · 비타민E 11mg", "가성비·비타민D 동시"],
+            "card_brand": "종근당건강 · 프로메가 알티지 오메가3 비타민D (링크 쿠팡 검색)",
+            "price_short": "16,120~47,130원",
+            "specs": [("제형", "rTG 장용성 캡슐(1일 2캡슐)"), ("구성", "430mg×60캡슐(30일분) · 링크 쿠팡 검색(1·3·6개)"), ("EPA+DHA", "500mg (1일 2캡슐)"), ("비타민", "비타민D 10µg · E 11mg"), ("하루 비용", "약 166~262원"), ("링크 가격", "다나와 3개 16,120원~·6개 29,920원~ · 토스 6개 47,130원")],
+            "table": ["프로메가 알티지 오메가3 비타민D (쿠팡 검색)", "16,120~47,130원 (166~262원)", "500mg (1일 2캡슐)", "rTG 장용성 캡슐", "비타민D 10µg · 비타민E 11mg", "가성비·비타민D 동시"],
         },
         "koreaeundan-plant-rtg-memory": {
-            "card_brand": "고려은단 · 식물성 퓨어 알티지 오메가3 기억력+ (링크 3개)",
-            "price_short": "15,100~52,500원",
-            "specs": [("제형", "식물성 rTG 캡슐(1일 2캡슐)"), ("구성", "600mg×60캡슐(30일분) · 링크 3개"), ("EPA+DHA", "900mg (DHA 600mg 이상)"), ("원료", "미세조류(100% 식물성·비건)"), ("기능성", "기억력 개선 포함 4중"), ("하루 비용", "약 499~583원")],
-            "table": ["고려은단 식물성 기억력+ (링크 3개)", "15,100~52,500원 (499~583원)", "900mg (DHA 600mg+)", "식물성 rTG 캡슐", "미세조류·4중 기능성", "고함량·식물성"],
+            "card_brand": "고려은단 · 식물성 퓨어 알티지 오메가3 기억력+ (링크 쿠팡 검색)",
+            "price_short": "15,100~44,900원",
+            "specs": [("제형", "식물성 rTG 캡슐(1일 2캡슐)"), ("구성", "600mg×60캡슐(30일분) · 링크 쿠팡 검색(1개·3개)"), ("EPA+DHA", "900mg (DHA 600mg 이상)"), ("원료", "미세조류(100% 식물성·비건)"), ("기능성", "기억력 개선 포함 4중"), ("하루 비용", "약 499~530원")],
+            "table": ["고려은단 식물성 기억력+ (쿠팡 검색)", "15,100~44,900원 (499~530원)", "900mg (DHA 600mg+)", "식물성 rTG 캡슐", "미세조류·4중 기능성", "고함량·식물성"],
         },
         "drlin-supercritical-rtg-omega3": {
-            "card_brand": "닥터린 · 초임계 알티지(rTG) 오메가3 (링크 5박스)",
-            "price_short": "11,200~51,500원",
-            "specs": [("제형", "초임계 rTG 캡슐(1일 1캡슐)"), ("구성", "1,025mg×30캡슐(30일분) · 링크 5박스"), ("EPA+DHA", "600mg (1일 1캡슐)"), ("비타민", "비타민D 10µg · E 11mg"), ("추출", "초임계 CO2(무용매)"), ("하루 비용", "약 343~373원")],
-            "table": ["닥터린 초임계 rTG (링크 5박스)", "11,200~51,500원 (343~373원)", "600mg (1일 1캡슐)", "초임계 rTG 캡슐", "1일 1캡슐·비타민D 10µg", "하루 1캡슐 입문"],
+            "card_brand": "닥터린 · 초임계 알티지(rTG) 오메가3 (링크 쿠팡 검색)",
+            "price_short": "7,470~11,200원",
+            "specs": [("제형", "초임계 rTG 캡슐(1일 1캡슐)"), ("구성", "1,025mg×30캡슐(30일분) · 링크 쿠팡 검색(1개)"), ("EPA+DHA", "600mg (1일 1캡슐)"), ("비타민", "비타민D 10µg · E 11mg"), ("추출", "초임계 CO2(무용매)"), ("하루 비용", "약 249~373원")],
+            "table": ["닥터린 초임계 rTG (쿠팡 검색)", "7,470~11,200원 (249~373원)", "600mg (1일 1캡슐)", "초임계 rTG 캡슐", "1일 1캡슐·비타민D 10µg", "하루 1캡슐 입문"],
         },
     },
     "skincare": {
         "physiogel-dmt-facial-cream": {
             "card_brand": "피지오겔 · DMT 페이셜 크림 150ml",
-            "price_short": "21,880~33,900원",
-            "specs": [("용량·구성", "150ml 1개 · 네이버 75ml×2개"), ("링크 가격", "쿠팡 21,880원 · 네이버 33,900원"), ("100ml당", "쿠팡 14,587원 · 네이버 22,600원"), ("향·알코올", "무향 · 무알코올"), ("보습 성분", "시어버터·스쿠알란·세라마이드NP"), ("보습 표기", "최대 72시간(제조사)")],
-            "table": ["피지오겔 DMT 페이셜 크림 150ml", "21,880~33,900원 (14,587~22,600원)", "150ml · 75ml×2개", "무향·무알코올 · 세라마이드NP", "건조·민감성", "대용량 장벽"],
+            "price_short": "21,880원",
+            "specs": [("용량·구성", "150ml 1개(쿠팡)"), ("링크 가격", "쿠팡 21,880원"), ("100ml당", "쿠팡 14,587원"), ("향·알코올", "무향 · 무알코올"), ("보습 성분", "시어버터·스쿠알란·세라마이드NP"), ("보습 표기", "최대 72시간(제조사)")],
+            "table": ["피지오겔 DMT 페이셜 크림 150ml", "21,880원 (14,587원)", "150ml 1개", "무향·무알코올 · 세라마이드NP", "건조·민감성", "대용량 장벽"],
         },
         "torriden-divein-soothing-cream": {
             "card_brand": "토리든 · 다이브인 수딩 크림 (튜브형) 100ml",
-            "price_short": "14,050~30,500원",
-            "specs": [("용량·구성", "쿠팡 수딩 크림 100ml · 네이버 80ml×2 더블세트"), ("링크 가격", "쿠팡 14,050~15,900원 · 네이버 30,500원"), ("100ml당", "쿠팡 14,050원 · 네이버 19,063원"), ("핵심 성분", "저분자 히알루론산"), ("표시 특징", "피부진정·유수분밸런스·고보습"), ("평점·리뷰", "쿠팡 5.0·3,265건 / 공식 4.9·13,632건")],
-            "table": ["토리든 다이브인 수딩 크림 100ml", "14,050~30,500원 (14,050~19,063원)", "100ml · 80ml×2 더블세트", "저분자 히알루론산 · 피부진정", "수부지·민감성", "수분·진정"],
+            "price_short": "14,050~15,900원",
+            "specs": [("용량·구성", "쿠팡 수딩 크림 100ml 1개"), ("링크 가격", "쿠팡 14,050~15,900원"), ("100ml당", "쿠팡 14,050~15,900원"), ("핵심 성분", "저분자 히알루론산"), ("표시 특징", "피부진정·유수분밸런스·고보습"), ("평점·리뷰", "쿠팡 5.0·3,265건")],
+            "table": ["토리든 다이브인 수딩 크림 100ml", "14,050~15,900원 (14,050~15,900원)", "100ml 1개", "저분자 히알루론산 · 피부진정", "수부지·민감성", "수분·진정"],
         },
         "aestura-atobarrier365-cream": {
             "card_brand": "에스트라 · 아토베리어365 크림 80ml",
-            "price_short": "27,970~68,800원",
-            "specs": [("용량·구성", "쿠팡 80ml · 네이버 80ml×3개"), ("링크 가격", "쿠팡 27,970~28,500원 · 네이버 68,800원"), ("100ml당", "쿠팡 34,963~35,625원 · 네이버 28,667원"), ("핵심 성분", "고밀도 세라마이드 캡슐"), ("피부 타입", "건성·민감성"), ("평점·리뷰", "공식 스토어 4.88·33,843건")],
-            "table": ["에스트라 아토베리어365 크림 80ml", "27,970~68,800원 (28,667~35,625원)", "80ml · 80ml×3개", "고밀도 세라마이드 캡슐", "건성·민감성", "민감성 장벽"],
+            "price_short": "27,970~28,500원",
+            "specs": [("용량·구성", "쿠팡 80ml 1개"), ("링크 가격", "쿠팡 27,970~28,500원"), ("100ml당", "쿠팡 34,963~35,625원"), ("핵심 성분", "고밀도 세라마이드 캡슐"), ("피부 타입", "건성·민감성"), ("평점·리뷰", "공식 브랜드스토어 4.88·33,843건(12-22)")],
+            "table": ["에스트라 아토베리어365 크림 80ml", "27,970~28,500원 (34,963~35,625원)", "80ml 1개", "고밀도 세라마이드 캡슐", "건성·민감성", "민감성 장벽"],
         },
     },
 }
@@ -250,7 +250,7 @@ CATEGORY_CONFIG = {
         "answer_html": "<strong>한 줄 답:</strong> EMF 인증과 9단 조절을 함께 챙기려면 <strong>보국 BKB-1625S</strong>(약 7만원), 전기요금을 최소로 줄이는 1인용 보조 난방은 <strong>일월 IW-KM59S-ST</strong>(59W, 3만원대)입니다. 한국소비자원이 시험한 탄소매트 10종은 모두 전자파·감전 기준을 통과했고, 차이는 소비전력과 표면 온도에서 났습니다.",
         "verdict": [
             {"cat": "EMF 인증·9단 세밀 조절", "href": "#bugok-bkb-1625s", "pick": "보국 BKB-1625S", "detail": "싱글 100×180cm · 95W · 약 7만원"},
-            {"cat": "전기요금 최소·1인 보조 난방", "href": "#ilwon-iw-km59s-st", "pick": "일월 IW-KM59S-ST", "detail": "싱글 90×180cm · 59W · 3.4만~5만원"},
+            {"cat": "전기요금 최소·1인 보조 난방", "href": "#ilwon-iw-km59s-st", "pick": "일월 IW-KM59S-ST", "detail": "싱글 90×180cm · 59W · 약 3.4만원"},
         ],
         "table_caption": "저전자파 전기요 2종 비교 (가격 2026-12-21 확인)",
         "table_columns": ["모델", "가격대", "크기", "소비전력", "인증", "한 줄 평가"],
@@ -306,13 +306,13 @@ CATEGORY_CONFIG = {
         "twitter_title": "게이밍 마우스 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "지슈라2 vs 바이퍼 V3 프로 — 60g vs 54g, 센서, 폴링레이트, 배터리, 가격 비교.",
         "lede_html": "FPS와 일반 게임을 함께 하는 분들을 위한 <strong>경량 무선 게이밍 마우스 2종</strong>을 제조사 공개 스펙과 실제 판매가로 비교했습니다. 60g과 54g의 차이, 센서 수치, 8,000Hz 폴링레이트, 배터리 시간을 그대로 적었습니다.",
-        "chips": ["가격 확인 2026. 12. 18~21", "게이밍 마우스 2종", "제조사 스펙 · 판매처 상품정보 기준"],
+        "chips": ["가격 확인 2026. 12. 18~29", "게이밍 마우스 2종", "제조사 스펙 · 판매처 상품정보 기준"],
         "answer_html": "<strong>한 줄 답:</strong> 배터리 95시간과 무선충전 패드까지 원하면 <strong>로지텍 G PRO X SUPERLIGHT 2</strong>(60g), 무게를 최우선하는 저감도 FPS라면 <strong>Razer Viper V3 Pro</strong>(54g, 8K 동글 기본)입니다. 6g 차이보다 손 크기·그립에 맞는 형태가 먼저입니다.",
         "verdict": [
             {"cat": "배터리·무선충전 (60g)", "href": "#logitech-g-pro-x-superlight-2", "pick": "G PRO X SUPERLIGHT 2", "detail": "HERO 2 44,000 DPI · 95시간 · POWERPLAY 2 호환"},
             {"cat": "54g 초경량·저감도 FPS", "href": "#razer-viper-v3-pro", "pick": "Razer Viper V3 Pro", "detail": "Focus Pro 35K · 8K 동글 동봉 · 95시간"},
         ],
-        "table_caption": "경량 무선 게이밍 마우스 2종 비교 (가격 2026-12-21 확인)",
+        "table_caption": "경량 무선 게이밍 마우스 2종 비교 (가격 2026-12-21·29 확인)",
         "table_columns": ["모델", "가격대", "무게", "센서", "폴링레이트", "배터리"],
         "note_title": "무게 6g 차이보다 그립이 먼저입니다",
         "note_html": "저감도로 팔 전체를 크게 움직이는 FPS 유저일수록 가벼운 54g(Viper V3 Pro)이 피로가 덜합니다. 손목 위주로 작게 움직이는 고감도 유저는 무게 차이가 작고, 손 크기와 그립에 맞는 형태가 무게보다 먼저입니다. 8,000Hz 폴링레이트는 240Hz 이상 모니터와 함께일 때 체감이 커지므로 60Hz·144Hz 모니터라면 1,000Hz로도 충분합니다.",
@@ -330,23 +330,23 @@ CATEGORY_CONFIG = {
         "nav_label": "유산균",
         "headline": "유산균 3종,<br class=\"br-mobile\"> 보장균수와 하루 비용으로 고르세요.",
         "title": "유산균 추천 비교 2026 — 락토핏 골드·코어 vs 덴마크 유산균이야기 | 스펙픽(SpecPick) — onepick",
-        "description": "스펙픽(SpecPick) — 2026년 12월 21일 등록 링크 실제가 기준으로 락토핏 골드, 락토핏 코어, 덴마크 유산균이야기 3종을 비교합니다. 1일 보장균수(20억~100억 CFU), 제형, 하루 비용(183~427원), 아연·당류까지 한눈에.",
+        "description": "스펙픽(SpecPick) — 2026년 12월 21일 등록 링크 실제가 기준으로 락토핏 골드, 락토핏 코어, 덴마크 유산균이야기 3종을 비교합니다. 1일 보장균수(20억~100억 CFU), 제형, 하루 비용(183~467원), 아연·당류까지 한눈에.",
         "og_title": "유산균 추천 비교 2026 — 락토핏 골드·코어 vs 덴마크 유산균이야기",
-        "og_description": "하루 183~427원, 20억~100억 CFU. 락토핏 골드·코어와 덴마크 유산균이야기를 실제 등록 링크 가격으로 비교.",
+        "og_description": "하루 183~467원, 20억~100억 CFU. 락토핏 골드·코어와 덴마크 유산균이야기를 실제 등록 링크 가격으로 비교.",
         "twitter_title": "유산균 3종 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "락토핏 골드·코어·덴마크 유산균이야기의 보장균수, 하루 비용, 제형, 아연·당류 비교.",
-        "lede_html": "가성비 유산균부터 100억 CFU 캡슐까지 <strong>유산균·프로바이오틱스 3종</strong>을 골라 제조사 공개 스펙과 2026년 12월 21일 등록 링크의 실제 판매가로 비교했습니다. 1일 보장균수(CFU)와 하루 비용을 먼저 보세요.",
-        "chips": ["가격 확인 2026. 12. 21", "유산균 3종", "등록 제휴 링크 실제가 기준"],
-        "answer_html": "<strong>한 줄 답:</strong> 가족과 매일 부담 없이 먹는 가성비 입문은 <strong>락토핏 골드</strong>(하루 약 231~276원), 물 없이 먹는 스틱형에 위산 방어 코팅까지 챙기려면 <strong>락토핏 코어</strong>(하루 약 183~277원), 100억 CFU 고함량·당류 0g 캡슐은 <strong>덴마크 유산균이야기</strong>(하루 약 385~427원)입니다. 유산균은 투입균수가 아니라 유통기한 끝까지 살아 있는 '1일 보장균수(CFU)'와 하루 비용을 먼저 보세요.",
+        "lede_html": "가성비 유산균부터 100억 CFU 캡슐까지 <strong>유산균·프로바이오틱스 3종</strong>을 골라 제조사 공개 스펙과 2026년 12월 21일·29일 등록 링크의 실제 판매가로 비교했습니다. 1일 보장균수(CFU)와 하루 비용을 먼저 보세요.",
+        "chips": ["가격 확인 2026. 12. 21·29", "유산균 3종", "등록 제휴 링크 실제가 기준"],
+        "answer_html": "<strong>한 줄 답:</strong> 가족과 매일 부담 없이 먹는 가성비 입문은 <strong>락토핏 골드</strong>(하루 약 231원), 물 없이 먹는 스틱형에 위산 방어 코팅까지 챙기려면 <strong>락토핏 코어</strong>(하루 약 183원), 100억 CFU 고함량·당류 0g 캡슐은 <strong>덴마크 유산균이야기</strong>(하루 약 388~467원)입니다. 유산균은 투입균수가 아니라 유통기한 끝까지 살아 있는 '1일 보장균수(CFU)'와 하루 비용을 먼저 보세요.",
         "verdict": [
-            {"cat": "가성비 입문 (분말 스틱)", "href": "#lactofit-gold", "pick": "락토핏 골드", "detail": "하루 약 231~276원 · 20억~40억 CFU"},
-            {"cat": "위산 방어 코팅 스틱", "href": "#lactofit-core", "pick": "락토핏 코어", "detail": "하루 약 183~277원 · 프롤린 코팅"},
-            {"cat": "100억 CFU·당류 0g 캡슐", "href": "#denps-denmark-probiotics", "pick": "덴마크 유산균이야기", "detail": "하루 약 385~427원 · 170mg 캡슐"},
+            {"cat": "가성비 입문 (분말 스틱)", "href": "#lactofit-gold", "pick": "락토핏 골드", "detail": "하루 약 231원 · 20억~40억 CFU"},
+            {"cat": "위산 방어 코팅 스틱", "href": "#lactofit-core", "pick": "락토핏 코어", "detail": "하루 약 183원 · 프롤린 코팅"},
+            {"cat": "100억 CFU·당류 0g 캡슐", "href": "#denps-denmark-probiotics", "pick": "덴마크 유산균이야기", "detail": "하루 약 388~467원 · 170mg 캡슐"},
         ],
-        "table_caption": "유산균·프로바이오틱스 3종 비교 (등록 링크 가격 2026-12-21 확인)",
+        "table_caption": "유산균·프로바이오틱스 3종 비교 (등록 링크 가격 2026-12-21·29 확인)",
         "table_columns": ["모델", "가격대 (하루 비용)", "1일 보장균수", "제형", "핵심 특징", "한 줄 평가"],
         "note_title": "보장균수와 하루 비용, 숫자로 보면",
-        "note_html": "<strong>보장균수</strong>는 유통기한까지 살아 있음을 제조사가 보장한 균수로, 만들 때 넣은 투입균수와 다릅니다. 식약처의 하루 섭취 기준은 1억~100억 CFU이고, 이 비교 3종은 하루 20억~100억 CFU입니다. 2026년 12월 21일 등록 링크 기준으로 락토핏 골드는 하루 약 <strong>231~276원</strong>, 락토핏 코어는 약 <strong>183~277원</strong>, 덴마크 유산균이야기는 약 <strong>385~427원</strong>입니다. 다나와·에누리 기준 50포 단품 최저가(하루 약 164~231원)도 있지만, 사이트의 쿠팡·네이버 링크는 80·120포 대용량 구성으로 연결됩니다. 락토핏 골드·코어에는 아연 2.55mg이 들어 있어 아연이 든 종합비타민과 중복되는지 확인하세요. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.",
+        "note_html": "<strong>보장균수</strong>는 유통기한까지 살아 있음을 제조사가 보장한 균수로, 만들 때 넣은 투입균수와 다릅니다. 식약처의 하루 섭취 기준은 1억~100억 CFU이고, 이 비교 3종은 하루 20억~100억 CFU입니다. 2026년 12월 21일·29일 등록 링크 기준으로 락토핏 골드는 쿠팡 80포 <strong>18,500원</strong>(하루 약 <strong>231원</strong>), 락토핏 코어는 쿠팡 60포 <strong>10,990원</strong>(하루 약 <strong>183원</strong>), 덴마크 유산균이야기는 쿠팡 <strong>23,300~25,630원</strong>·네이버 1개+배송 <strong>28,000원</strong>(하루 약 <strong>388~467원</strong>)입니다. 다나와·에누리 기준 50포 단품 최저가(하루 약 164~231원)도 있습니다. 락토핏 골드·코어의 네이버 링크는 비공식·다른 모델이라 버튼을 숨겨 쿠팡 단독으로 안내합니다. 락토핏 골드·코어에는 아연 2.55mg이 들어 있어 아연이 든 종합비타민과 중복되는지 확인하세요. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.",
         "faq_order": [5, 24, 25, 6, 7, 8],
     },
     "omega3": {
@@ -355,23 +355,23 @@ CATEGORY_CONFIG = {
         "nav_label": "오메가3",
         "headline": "오메가3 3종,<br class=\"br-mobile\"> 함량과 하루 비용으로 고르세요.",
         "title": "오메가3 추천 비교 2026 — 프로메가 비타민D·고려은단 기억력+ vs 닥터린 초임계 rTG | 스펙픽(SpecPick) — onepick",
-        "description": "스펙픽(SpecPick) — 2026년 12월 21일 등록 링크 실제가 기준으로 종근당 프로메가 알티지 오메가3 비타민D, 고려은단 식물성 퓨어 알티지 오메가3 기억력+, 닥터린 초임계 알티지 오메가3 3종을 비교합니다. 1일 EPA+DHA 500~900mg, 캡슐 크기, 추출 방식, 하루 비용(267~583원)까지 한눈에.",
+        "description": "스펙픽(SpecPick) — 2026년 12월 21일 등록 링크 실제가 기준으로 종근당 프로메가 알티지 오메가3 비타민D, 고려은단 식물성 퓨어 알티지 오메가3 기억력+, 닥터린 초임계 알티지 오메가3 3종을 비교합니다. 1일 EPA+DHA 500~900mg, 캡슐 크기, 추출 방식, 하루 비용(166~530원)까지 한눈에.",
         "og_title": "오메가3 추천 비교 2026 — 프로메가 비타민D·고려은단 기억력+ vs 닥터린 초임계 rTG",
-        "og_description": "하루 약 267~583원, EPA+DHA 500~900mg. 프로메가 비타민D·고려은단 기억력+·닥터린 초임계 rTG를 실제 등록 링크 가격으로 비교.",
+        "og_description": "하루 약 166~530원, EPA+DHA 500~900mg. 프로메가 비타민D·고려은단 기억력+·닥터린 초임계 rTG를 실제 등록 링크 가격으로 비교.",
         "twitter_title": "오메가3 3종 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "프로메가 비타민D·고려은단 기억력+·닥터린 초임계 rTG의 EPA+DHA, 추출 방식, 하루 비용 비교.",
-        "lede_html": "가성비 rTG부터 900mg 식물성 rTG, 초임계 1일 1캡슐까지 <strong>오메가3·rTG 3종</strong>을 골라 제조사 공개 사양과 2026년 12월 21일 등록 링크의 실제 판매가로 비교했습니다. 1일 EPA+DHA 함량과 하루 비용을 먼저 보세요.",
+        "lede_html": "가성비 rTG부터 900mg 식물성 rTG, 초임계 1일 1캡슐까지 <strong>오메가3·rTG 3종</strong>을 골라 제조사 공개 사양과 2026년 12월 21일 등록 링크(쿠팡)의 실제 판매가로 비교했습니다. 1일 EPA+DHA 함량과 하루 비용을 먼저 보세요.",
         "chips": ["가격 확인 2026. 12. 21", "오메가3 3종", "등록 제휴 링크 실제가 기준"],
-        "answer_html": "<strong>한 줄 답:</strong> 하루 300원 이하 가성비와 비타민D까지 챙기려면 <strong>프로메가 알티지 오메가3 비타민D</strong>(네이버 6개 48,000원, 하루 약 267원), 생선 어유 대신 식물성·900mg 고함량·기억력 개선 기능성은 <strong>고려은단 기억력+</strong>(하루 약 499~583원), 하루 1캡슐 초임계 rTG로 시작하려면 <strong>닥터린 초임계 알티지 오메가3</strong>(하루 약 343~373원)입니다. 오메가3는 제품명이 아니라 1일 기준 'EPA+DHA 합계'와 '하루 비용'을 먼저 보세요.",
+        "answer_html": "<strong>한 줄 답:</strong> 하루 300원 이하 가성비와 비타민D까지 챙기려면 <strong>프로메가 알티지 오메가3 비타민D</strong>(쿠팡 검색 기준 6개 최저 29,920원, 하루 약 166~262원), 생선 어유 대신 식물성·900mg 고함량·기억력 개선 기능성은 <strong>고려은단 기억력+</strong>(하루 약 499~530원), 하루 1캡슐 초임계 rTG로 시작하려면 <strong>닥터린 초임계 알티지 오메가3</strong>(하루 약 249~373원)입니다. 오메가3는 제품명이 아니라 1일 기준 'EPA+DHA 합계'와 '하루 비용'을 먼저 보세요.",
         "verdict": [
-            {"cat": "가성비·비타민D까지 (하루 약 267원)", "href": "#promega-rtg-omega3-vitd", "pick": "프로메가 비타민D", "detail": "EPA+DHA 500mg · 비타민D 10µg · 장용성"},
+            {"cat": "가성비·비타민D까지 (하루 약 166~262원)", "href": "#promega-rtg-omega3-vitd", "pick": "프로메가 비타민D", "detail": "EPA+DHA 500mg · 비타민D 10µg · 장용성"},
             {"cat": "식물성·900mg·기억력 개선", "href": "#koreaeundan-plant-rtg-memory", "pick": "고려은단 기억력+", "detail": "EPA+DHA 900mg · 미세조류 100% 식물성"},
             {"cat": "하루 1캡슐 초임계 입문", "href": "#drlin-supercritical-rtg-omega3", "pick": "닥터린 초임계 rTG", "detail": "EPA+DHA 600mg · 비타민D · 1일 1캡슐"},
         ],
         "table_caption": "오메가3·rTG 3종 비교 (등록 링크 가격 2026-12-21 확인)",
         "table_columns": ["모델", "가격대 (하루 비용)", "1일 EPA+DHA", "제형·추출", "핵심 특징", "한 줄 평가"],
         "note_title": "EPA·DHA 함량과 하루 비용, 숫자로 보면",
-        "note_html": "<strong>EPA+DHA 함량</strong>은 캡슐 한 알의 무게가 아니라 1일 섭취량 기준 합계입니다. 식약처 기능성 기준은 혈중 중성지질 개선·혈행 개선 EPA+DHA 500~2,000mg, 건조한 눈 개선 600~2,240mg, 기억력 개선 900~2,000mg입니다. 2026년 12월 21일 등록 링크 기준 1일 비용은 프로메가 비타민D가 약 <strong>267~300원</strong>(네이버 6개 48,000원·3개 23,000원+배송 4,000원), 고려은단 기억력+가 약 <strong>499~583원</strong>(쿠팡 3개 44,900원·네이버 3개 52,500원), 닥터린 초임계 rTG가 약 <strong>343~373원</strong>(쿠팡 1개 11,200원·네이버 5박스 51,500원)입니다. rTG는 흡수 형태, 초임계는 CO2 저온 추출 방식, 식물성은 미세조류 원료를 뜻합니다. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.",
+        "note_html": "<strong>EPA+DHA 함량</strong>은 캡슐 한 알의 무게가 아니라 1일 섭취량 기준 합계입니다. 식약처 기능성 기준은 혈중 중성지질 개선·혈행 개선 EPA+DHA 500~2,000mg, 건조한 눈 개선 600~2,240mg, 기억력 개선 900~2,000mg입니다. 2026년 12월 21일 등록 링크(쿠팡) 기준 1일 비용은 프로메가 비타민D가 약 <strong>166~262원</strong>(다나와 3개 16,120원~·6개 29,920원~, 토스 6개 47,130원), 고려은단 기억력+가 약 <strong>499~530원</strong>(3개 44,900원·1개 15,100~15,900원), 닥터린 초임계 rTG가 약 <strong>249~373원</strong>(1개 11,200원, 최근 49일 최저 7,470원)입니다. rTG는 흡수 형태, 초임계는 CO2 저온 추출 방식, 식물성은 미세조류 원료를 뜻합니다. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.",
         "faq_order": [9, 26, 27, 10, 11, 8],
     },
     "skincare": {
@@ -385,19 +385,19 @@ CATEGORY_CONFIG = {
         "og_description": "100ml당 14,050~35,625원. 피지오겔 DMT·토리든 다이브인·에스트라 아토베리어365 보습 크림 3종을 등록 링크 가격과 성분으로 비교.",
         "twitter_title": "겨울 보습 크림 3종 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "피지오겔 DMT·토리든 다이브인·에스트라 아토베리어365의 100ml당 가격, 성분, 피부 타입 비교.",
-        "lede_html": "겨울 건조·속건조를 위한 <strong>장벽·수분 크림 3종</strong>을 2026년 12월 23일 등록 제휴 링크의 실제 표시가와 제조사 공개 스펙으로 비교했습니다. 용량이 제각각이라 <strong>100ml당 가격</strong>으로 맞춰 쿠팡·네이버 링크를 함께 적었습니다.",
+        "lede_html": "겨울 건조·속건조를 위한 <strong>장벽·수분 크림 3종</strong>을 2026년 12월 23일 등록 제휴 링크의 실제 표시가와 제조사 공개 스펙으로 비교했습니다. 용량이 제각각이라 <strong>100ml당 가격</strong>으로 맞춰 쿠팡 링크 실제가로 적었습니다.",
         "chips": ["가격 확인 2026. 12. 23", "겨울 보습 크림 3종", "등록 제휴 링크 실제가 기준"],
         "cite_date": "2026년 12월 23일",
-        "answer_html": "<strong>한 줄 답:</strong> 쿠팡 기준 100ml당 단가가 가장 낮은 건 <strong>토리든 다이브인 수딩 크림</strong>(100ml 14,050원), 무향·무알코올 대용량 장벽 크림은 <strong>피지오겔 DMT 페이셜 크림</strong>(150ml 21,880원·100ml당 14,587원), 건성·민감성 세라마이드 장벽은 <strong>에스트라 아토베리어365 크림</strong>(80ml 27,970~28,500원)입니다. 네이버 링크는 구성이 달라, 에스트라 3개 기획(240ml 68,800원·100ml당 28,667원)이 100ml당 가장 저렴합니다.",
+        "answer_html": "<strong>한 줄 답:</strong> 쿠팡 기준 100ml당 단가가 가장 낮은 건 <strong>토리든 다이브인 수딩 크림</strong>(100ml 14,050원), 무향·무알코올 대용량 장벽 크림은 <strong>피지오겔 DMT 페이셜 크림</strong>(150ml 21,880원·100ml당 14,587원), 건성·민감성 세라마이드 장벽은 <strong>에스트라 아토베리어365 크림</strong>(80ml 27,970~28,500원·100ml당 34,963~35,625원)입니다. 세 제품 모두 쿠팡 단독으로 안내하며, 네이버의 묶음·비공식 판매처 링크는 2026-12-29 버튼을 숨겼습니다.",
         "verdict": [
             {"cat": "무향·무알코올 대용량 장벽", "href": "#physiogel-dmt-facial-cream", "pick": "피지오겔 DMT 페이셜 크림", "detail": "150ml · 100ml당 14,587원(쿠팡)"},
             {"cat": "수부지·민감성 데일리 수분", "href": "#torriden-divein-soothing-cream", "pick": "토리든 다이브인 수딩 크림", "detail": "100ml · 100ml당 14,050원(쿠팡)"},
-            {"cat": "건성·민감성 세라마이드 장벽", "href": "#aestura-atobarrier365-cream", "pick": "에스트라 아토베리어365 크림", "detail": "80ml · 100ml당 28,667원(네이버 3개 기획)"},
+            {"cat": "건성·민감성 세라마이드 장벽", "href": "#aestura-atobarrier365-cream", "pick": "에스트라 아토베리어365 크림", "detail": "80ml · 100ml당 34,963~35,625원(쿠팡)"},
         ],
         "table_caption": "겨울 보습 크림 3종 비교 (등록 링크 가격 2026-12-23 확인)",
         "table_columns": ["모델", "가격대 (100ml당)", "용량·구성", "핵심 성분·특징", "피부 타입", "한 줄 평가"],
         "note_title": "100ml당 가격, 숫자로 보면",
-        "note_html": "용량이 달라 가격을 그대로 비교하면 안 됩니다. 2026년 12월 23일 등록 링크 기준 100ml당 가격은 <strong>피지오겔 DMT</strong> 쿠팡 150ml 21,880원(14,587원)·네이버 75ml×2개 33,900원(22,600원), <strong>토리든 다이브인</strong> 쿠팡 수딩 크림 100ml 14,050원(14,050원)·네이버 더블 기획세트 160ml 30,500원(19,063원), <strong>에스트라 아토베리어365</strong> 쿠팡 80ml 27,970~28,500원(34,963~35,625원)·네이버 3개 기획 240ml 68,800원(28,667원)입니다. 쿠팡 100ml당이 가장 낮은 건 토리든(14,050원), 네이버 100ml당이 가장 낮은 건 에스트라 3개 기획(28,667원)입니다. 쿠팡 가격은 쿠팡 직접 조회(403) 대신 가격 추적 사이트 교차값이고, 쿠폰·카드 할인에 따라 달라집니다.",
+        "note_html": "용량이 달라 가격을 그대로 비교하면 안 됩니다. 2026년 12월 23일 등록 링크 기준 100ml당 가격은 <strong>피지오겔 DMT</strong> 쿠팡 150ml 21,880원(14,587원), <strong>토리든 다이브인</strong> 쿠팡 수딩 크림 100ml 14,050~15,900원(14,050~15,900원), <strong>에스트라 아토베리어365</strong> 쿠팡 80ml 27,970~28,500원(34,963~35,625원)입니다. 쿠팡 100ml당이 가장 낮은 건 토리든(14,050원)입니다. 네이버 링크 3개(묶음·비공식 판매처)는 2026-12-29 버튼을 숨겨 쿠팡 단독으로 안내합니다. 쿠팡 가격은 쿠팡 직접 조회(403) 대신 가격 추적 사이트 교차값이고, 쿠폰·카드 할인에 따라 달라집니다.",
         "faq_order": [12, 28, 29, 13, 14, 15, 8],
     },
 }
@@ -503,7 +503,7 @@ def build_jsonld(cat_id, cat, products):
                     "priceCurrency": "KRW",
                     "lowPrice": p["price"]["low_krw"],
                     "highPrice": p["price"]["high_krw"],
-                    "offerCount": 2,
+                    "offerCount": max(1, len(active_platforms(p))),
                     "availability": "https://schema.org/InStock",
                     "url": f"{page_url}#{p['id']}",
                 },
@@ -569,10 +569,31 @@ def render_table(cat_id, cat):
 def landing_type(product, platform):
     meta = product.get("platform_meta", {}).get(platform, {})
     lt = meta.get("landing_type", "unknown")
-    return lt if lt in ("single", "bundle", "search") else "unknown"
+    return lt if lt in ("single", "bundle", "search", "none") else "unknown"
+
+
+def has_active_link(product, platform):
+    """제휴 링크가 실제로 노출 가능한지 판단한다.
+
+    affiliate_links[platform]이 비어 있거나 null(YOUR_ 자리표시자 포함), 또는
+    platform_meta[platform]의 landing_type·seller_trust가 "none"이면 비노출이다.
+    """
+    link = (product.get("affiliate_links") or {}).get(platform)
+    if not isinstance(link, str) or not link.strip() or "YOUR_" in link:
+        return False
+    meta = (product.get("platform_meta") or {}).get(platform) or {}
+    if meta.get("landing_type") == "none" or meta.get("seller_trust") == "none":
+        return False
+    return True
+
+
+def active_platforms(product):
+    return [plat for plat in ("coupang", "naver") if has_active_link(product, plat)]
 
 
 def button_tag(product, cat_id, platform):
+    if not has_active_link(product, platform):
+        return ""
     label = COUPANG_LABEL if platform == "coupang" else NAVER_LABEL
     return (
         f'<a class="btn btn-{platform}" href="{esc(product["affiliate_links"][platform])}"'
@@ -593,6 +614,9 @@ def render_card(cat_id, product):
         for s in product["sources"]
     )
     links = product["affiliate_links"]
+    buttons = "\n          ".join(
+        btn for btn in (button_tag(product, cat_id, plat) for plat in active_platforms(product)) if btn
+    )
     checked_at = product["price"]["checked_at"]
     return f"""      <article class="card" id="{esc(product['id'])}">
         <div class="card-head">
@@ -622,8 +646,7 @@ def render_card(cat_id, product):
         </div>
         <p class="best-for"><strong>이런 분께</strong> {esc(product['best_for'])}</p>
         <div class="buy-row">
-          {button_tag(product, cat_id, 'coupang')}
-          {button_tag(product, cat_id, 'naver')}
+          {buttons}
         </div>
         <p class="price-basis"><strong>실제가 근거</strong> {esc(product['price']['basis'])}</p>
         <p class="sources">출처: {sources}</p>
@@ -872,18 +895,21 @@ def _tag_value(value):
 def build_llms_auto():
     """llms.txt의 AUTO 블록: 브랜드·기준일·구성 수치 + platform_meta + filter_tags."""
     n_products = len(data["products"])
-    coupang_n = sum(1 for p in data["products"] if "coupang" in p["affiliate_links"])
-    naver_n = sum(1 for p in data["products"] if "naver" in p["affiliate_links"])
+    coupang_n = sum(1 for p in data["products"] if has_active_link(p, "coupang"))
+    naver_n = sum(1 for p in data["products"] if has_active_link(p, "naver"))
+    naver_hidden_n = sum(
+        1 for p in data["products"] if (p.get("platform_meta", {}).get("naver") or {}).get("landing_type") == "none"
+    )
     n_faq = len(data["faq"])
     n_urls = build_sitemap_xml().count("<loc>")
     n_pages = len(CATEGORY_CONFIG) + 1
     lines = [
         f"브랜드: {BRAND_FULL} | 사이트: {SITE_URL} | 기준일(가격): {PRICE_BASIS_DATE} | 메타 갱신: {META_DATE}",
-        f"구성: 카테고리 {len(data['categories'])}개 · 제품 {n_products}종 · 제휴 링크 {coupang_n + naver_n}개(쿠팡 {coupang_n}·네이버 {naver_n}) · FAQ {n_faq}문항 · sitemap {n_urls} URL(색인 페이지 {n_pages}개) · GA4 측정 ID 미설정(추적 스텁만 동작, 외부 요청 없음)",
+        f"구성: 카테고리 {len(data['categories'])}개 · 제품 {n_products}종 · 노출 제휴 링크 {coupang_n + naver_n}개(쿠팡 {coupang_n}·네이버 {naver_n}) · 네이버 비노출 {naver_hidden_n}개(쿠팡 단독) · FAQ {n_faq}문항 · sitemap {n_urls} URL(색인 페이지 {n_pages}개) · GA4 측정 ID G-MXPRYY3BVK(익명 방문·제휴 클릭 분석만)",
         f"경량 피드: catalog-compact.json — 위 {n_products}종을 최소 토큰으로 조건 검색·비교하는 자동 생성 요약(가격·unit_metrics·filter_tags·platform_meta 요약·제휴 링크·category_url). 원본은 products.json.",
         "",
         "### 플랫폼·제휴 링크 메타 (platform_meta)",
-        "제품별 쿠팡·네이버 링크의 landing_type(single·bundle·search·unknown)과 seller_trust(official·verified_reseller·unverified·unknown), 확인 메모입니다. 2026-12-29 리다이렉트 재확인.",
+        "제품별 쿠팡·네이버 링크의 landing_type(single·bundle·search·none)과 seller_trust(official·verified_reseller·unverified·none·unknown), 확인 메모입니다. none은 네이버 버튼 비노출(쿠팡 단독)을 뜻하며, 2026-12-29 기준입니다.",
     ]
     for p in data["products"]:
         bits = []
@@ -923,7 +949,7 @@ STALE_DAYS_DEFAULT = 14
 # platform_meta.note에서 다른 모델·형번·변형으로 연결된 링크를 찾는 키워드(자동 점검용)
 REPLACEMENT_NOTE_KEYWORDS = ("다른 모델", "다른 형번", "다른 제품", "다른 상품", "변형 모델")
 REPLACEMENT_REASON_LABELS = {
-    "search_page": "검색 결과 페이지(단품 상품 페이지 아님)",
+    "search_page": "단품 교체 대기(검색 결과 페이지)",
     "bundle_not_single": "묶음·기획세트(단품 아님)",
     "unverified_seller": "비공식·저리뷰 판매처(unverified)",
     "different_model": "다른 모델·형번으로 연결",
@@ -935,9 +961,9 @@ COMPACT_SCHEMA_NOTE = (
     "unit_metrics는 products.json의 price·filter_tags 검증값으로 자동 계산한 정규화 단가·파생 지표(수기 입력 없음, 금액은 원 단위 반올림, 각 항목 basis 참고). "
     "이어폰·게이밍 마우스는 정규화 단가 지표가 없어 unit_metrics=null이다. "
     "filter_tags는 조건 검색용(불리언·숫자, null=스펙 표기·확인 자료 없음). "
-    "platform_meta는 coupang·naver 링크의 landing_type(single=단품 상품, bundle=묶음·기획세트, search=검색 결과, unknown)과 "
-    "seller_trust(official·verified_reseller·unverified·unknown) 요약이며 상세 note·장단점·출처는 products.json에 있다. "
-    "affiliate_links는 제휴 링크(쿠팡 파트너스·네이버 쇼핑 커넥트), category_url은 해당 카테고리 비교 페이지 주소다."
+    "platform_meta는 coupang·naver 링크의 landing_type(single=단품 상품, bundle=묶음·기획세트, search=검색 결과, none=네이버 버튼 비노출·쿠팡 단독, unknown)과 "
+    "seller_trust(official·verified_reseller·unverified·none·unknown) 요약이며 상세 note·장단점·출처는 products.json에 있다. "
+    "affiliate_links에는 실제 노출 중인 제휴 링크만 담는다(네이버 비노출 상품은 coupang만 포함). category_url은 해당 카테고리 비교 페이지 주소다."
 )
 
 
@@ -1001,7 +1027,7 @@ def build_unit_metrics(product):
             m["price_per_100ml_krw_max"] = max(maxs)
         m["basis"] = (
             "filter_tags 검증값(100ml당 가격: 쿠팡=가격 추적 교차값, 네이버=등록 링크 구성 기준). "
-            "price_per_100ml_krw_min/max는 쿠팡·네이버 값 중 최저·최고"
+            "price_per_100ml_krw_min/max는 노출된 링크 값 중 최저·최고(네이버 비노출 시 쿠팡 값만)"
         )
         return m
     if cid == "heated-humidifier":
@@ -1073,7 +1099,10 @@ def build_catalog_compact():
                     }
                     for plat, meta in pm.items()
                 },
-                "affiliate_links": p.get("affiliate_links", {}),
+                "affiliate_links": {
+                    plat: link for plat, link in (p.get("affiliate_links") or {}).items()
+                    if has_active_link(p, plat)
+                },
                 "category_url": cat.get("url", SITE_URL),
             }
         )
@@ -1148,12 +1177,27 @@ def collect_stale_report(as_of=None, stale_days=STALE_DAYS_DEFAULT):
             "total": 0,
             "ok": 0,
             "replace_needed": 0,
+            "not_shown": 0,
             "reasons": {k: 0 for k in REPLACEMENT_REASON_LABELS},
             "items": [],
+            "not_shown_items": [],
         }
         for p in data["products"]:
             m = p.get("platform_meta", {}).get(plat)
             if not m:
+                continue
+            # 비노출(none) 또는 빈/null 링크는 교체 대상이 아니라 노출 링크 집계에서 제외한다.
+            if m.get("landing_type") == "none" or m.get("seller_trust") == "none" or not has_active_link(p, plat):
+                entry["not_shown"] += 1
+                entry["not_shown_items"].append(
+                    {
+                        "id": p["id"],
+                        "name": p["name"],
+                        "landing_type": m.get("landing_type"),
+                        "seller_trust": m.get("seller_trust"),
+                        "note": m.get("note", ""),
+                    }
+                )
                 continue
             entry["total"] += 1
             reasons = []
@@ -1218,6 +1262,11 @@ def render_stale_text(report):
     c, n = lr["coupang"], lr["naver"]
     total_needed = c["replace_needed"] + n["replace_needed"]
     total_links = c["total"] + n["total"]
+    total_not_shown = c["not_shown"] + n["not_shown"]
+    lines.append(
+        f"- 노출 링크: 쿠팡 {c['total']}개 · 네이버 {n['total']}개 (총 {total_links}개) · 비노출 {total_not_shown}개"
+        f"(네이버 {n['not_shown']}개·쿠팡 {c['not_shown']}개)"
+    )
     lines.append(f"- 교체 필요한 링크: 쿠팡 {c['replace_needed']}개 · 네이버 {n['replace_needed']}개 (총 {total_needed} / {total_links}개)")
     for plat, e, label in (("coupang", c, "쿠팡"), ("naver", n, "네이버")):
         parts = [
@@ -1225,7 +1274,7 @@ def render_stale_text(report):
             for k, v in e["reasons"].items()
             if v
         ]
-        lines.append(f"  - {label} (정상 {e['ok']} · 교체 필요 {e['replace_needed']}): " + (", ".join(parts) if parts else "없음"))
+        lines.append(f"  - {label} (정상 {e['ok']} · 교체 필요 {e['replace_needed']} · 비노출 {e['not_shown']}): " + (", ".join(parts) if parts else "없음"))
     lines.append("")
     lines.append("[가격 노후 목록 (14일+)]")
     if report["stale"]:
@@ -1246,6 +1295,15 @@ def render_stale_text(report):
                 f"  - {it['name']} | {label} | landing_type={it['landing_type']} · seller_trust={it['seller_trust']} | {rs}"
             )
     if not any_item:
+        lines.append("  없음")
+    lines.append("")
+    lines.append("[비노출 링크 목록 (버튼 숨김·쿠팡 단독)]")
+    any_hidden = False
+    for plat, e, label in (("coupang", c, "쿠팡"), ("naver", n, "네이버")):
+        for it in e["not_shown_items"]:
+            any_hidden = True
+            lines.append(f"  - {it['name']} | {label} | landing_type={it['landing_type']} · seller_trust={it['seller_trust']}")
+    if not any_hidden:
         lines.append("  없음")
     lines.append("")
     lines.append("※ " + report["read_only_note"])
@@ -1291,31 +1349,49 @@ def parse_args(argv):
 
 
 BTN_RE = re.compile(
-    r'^(?P<indent>[ \t]*)<a class="btn btn-(?P<platform>coupang|naver)"[^>]*\bhref="[^"]*"[^>]*\bdata-product="(?P<pid>[^"]+)"[^>]*>.*?</a>[ \t]*$',
-    re.M,
+    r'^(?P<indent>[ \t]*)<a class="btn btn-(?P<platform>coupang|naver)"[^>]*\bhref="[^"]*"[^>]*\bdata-product="(?P<pid>[^"]+)"[^>]*>.*?</a>[ \t]*$'
 )
 
 
 def sync_index_buttons():
-    """index.html의 제휴 버튼 <a>를 products.json 기준으로 다시 그린다(링크·data-* 속성 동기화)."""
+    """index.html의 제휴 버튼 <a>를 products.json 기준으로 다시 그린다(링크·data-* 속성 동기화).
+
+    비노출(none 또는 빈 링크) 플랫폼은 index.html의 버튼과 바로 위 교체 주석을 제거해
+    쿠팡 단독 버튼만 깔끔하게 남긴다.
+    """
     path = ROOT / "index.html"
     text = path.read_text(encoding="utf-8")
-    stats = {"synced": 0, "skipped": 0}
+    lines = text.split("\n")
+    out = []
+    stats = {"synced": 0, "removed": 0, "skipped": 0}
 
-    def repl(m):
+    for line in lines:
+        m = BTN_RE.match(line)
+        if not m:
+            out.append(line)
+            continue
         pid = m.group("pid")
         platform = m.group("platform")
         product = products_by_id.get(pid)
         if not product:
             stats["skipped"] += 1
-            return m.group(0)
-        stats["synced"] += 1
-        return m.group("indent") + button_tag(product, product["category_id"], platform)
+            out.append(line)
+            continue
+        if has_active_link(product, platform):
+            stats["synced"] += 1
+            out.append(m.group("indent") + button_tag(product, product["category_id"], platform))
+        else:
+            stats["removed"] += 1
+            if out and re.match(r'^\s*<!--\s*\d+-\d+\.', out[-1]):
+                out.pop()
 
-    out = BTN_RE.sub(repl, text)
-    if out != text:
-        path.write_text(out, encoding="utf-8")
-    print(f"index.html 제휴 버튼 {stats['synced']}개 동기화, {stats['skipped']}개 건너뜀, 변경={out != text}")
+    result = "\n".join(out)
+    if result != text:
+        path.write_text(result, encoding="utf-8")
+    print(
+        f"index.html 제휴 버튼 {stats['synced']}개 동기화, {stats['removed']}개 제거(비노출), "
+        f"{stats['skipped']}개 건너뜀, 변경={result != text}"
+    )
 
 
 def main():
