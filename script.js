@@ -7,7 +7,7 @@
      불러오지 않고 클릭 이벤트도 조용히 보내지 않습니다(외부 요청 없음).
      HTML에서 window.ONEPICK_GA4_ID (또는 window.GA_MEASUREMENT_ID)를
      먼저 지정해도 됩니다. */
-  window.ONEPICK_GA4_ID = window.ONEPICK_GA4_ID || "";
+  window.ONEPICK_GA4_ID = window.ONEPICK_GA4_ID || "G-MXPRYY3BVK";
   var GA4_MEASUREMENT_ID = window.ONEPICK_GA4_ID || window.GA_MEASUREMENT_ID || "";
   /* ──────────────────────────────────────────────────────────────────── */
 
