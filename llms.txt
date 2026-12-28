@@ -11,6 +11,7 @@
 <!-- AUTO:BEGIN build_categories.py -->
 브랜드: 스펙픽(SpecPick) — onepick | 사이트: https://2namilife.github.io/onepick/ | 기준일(가격): 2026-12-23 | 메타 갱신: 2026-12-29
 구성: 카테고리 7개 · 제품 17종 · 제휴 링크 34개(쿠팡 17·네이버 17) · FAQ 30문항 · sitemap 8 URL(색인 페이지 8개) · GA4 측정 ID 미설정(추적 스텁만 동작, 외부 요청 없음)
+경량 피드: catalog-compact.json — 위 17종을 최소 토큰으로 조건 검색·비교하는 자동 생성 요약(가격·unit_metrics·filter_tags·platform_meta 요약·제휴 링크·category_url). 원본은 products.json.
 
 ### 플랫폼·제휴 링크 메타 (platform_meta)
 제품별 쿠팡·네이버 링크의 landing_type(single·bundle·search·unknown)과 seller_trust(official·verified_reseller·unverified·unknown), 확인 메모입니다. 2026-12-29 리다이렉트 재확인.
@@ -63,6 +64,7 @@
 ## 핵심 데이터 파일
 
 - [products.json](https://2namilife.github.io/onepick/products.json): 17개 제품의 스펙, 가격(low/high·checked_at·basis), 장단점, 추천 대상, 제휴 링크, platform_meta(플랫폼별 landing_type·seller_trust·note), filter_tags(조건 검색용 불리언·숫자 태그, null=미확인), 출처 URL을 담은 구조화 JSON. 카테고리별 전용 URL(`categories[].url`) 포함. 배송비·도착일·반품 정책은 수시로 바뀌므로 고정 저장하지 않습니다.
+- [catalog-compact.json](https://2namilife.github.io/onepick/catalog-compact.json): AI 에이전트·조건 검색용 경량 피드(17개 제품, products.json에서 자동 생성). id·name·brand·model·category_id·category·tagline, 가격(price_display·price_low/high/observed_krw·price_checked_at), 자동 계산한 unit_metrics(유산균 하루 비용·10억 CFU당, 오메가3 하루 비용·EPA+DHA 1,000mg당, 스킨케어 100ml당, 가습기·전기요 가동 시간·면적당 소비전력·정격 기준 에너지·전기요금 추정), filter_tags, platform_meta 요약(landing_type·seller_trust), 제휴 링크, category_url만 담아 토큰을 대폭 줄였습니다. 상세 note·장단점·출처·basis 원문은 products.json에 있습니다.
 - [index.html](https://2namilife.github.io/onepick/): 전체 카테고리·제품을 한눈에 보는 메인 허브. Schema.org JSON-LD(ItemList, Product, AggregateOffer, FAQPage) 포함.
 - [sitemap.xml](https://2namilife.github.io/onepick/sitemap.xml): 메인 URL + 카테고리 전용 URL 7개(총 8개, 끝 슬래시, lastmod 포함)의 검색엔진용 목록.
 - [docs/ai-citation-checklist.md](https://2namilife.github.io/onepick/docs/ai-citation-checklist.md): AI 검색 인용 여부를 정기 수동 점검하는 조건 기반 구매 질문 14개와 빈 기록 표.

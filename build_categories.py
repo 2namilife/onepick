@@ -3,15 +3,21 @@
 
 `products.json`의 카테고리·제품·FAQ 데이터를 읽어
 `{category_id}/index.html` (7개), `sitemap.xml`, `llms.txt`의 자동 블록,
-`index.html`의 제휴 버튼 속성을 재현 가능하게 동기화한다.
+`index.html`의 제휴 버튼 속성, `catalog-compact.json`(경량 AI 피드)을
+재현 가능하게 동기화한다.
 
 실행:
-    python3 build_categories.py
+    python3 build_categories.py                 # 페이지·sitemap·llms·catalog-compact.json 갱신
+    python3 build_categories.py --check-stale   # 14일 경과 가격·교체 필요 링크 리포트만 출력(파일 수정 없음)
+        옵션: --json · --today YYYY-MM-DD · --stale-days N
 """
 
 import html
 import json
 import re
+import sys
+from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -56,6 +62,7 @@ FOOTER_HTML = """<footer class="site-footer">
         <a href="../omega3/">오메가3</a>
         <a href="../skincare/">스킨케어</a>
         <a href="../products.json">products.json</a>
+        <a href="../catalog-compact.json">catalog-compact.json</a>
         <a href="../llms.txt">llms.txt</a>
       </nav>
     </div>
@@ -444,6 +451,7 @@ def build_jsonld(cat_id, cat, products):
             "dateModified": META_DATE,
             "significantLink": [
                 f"{SITE_URL}products.json",
+                f"{SITE_URL}catalog-compact.json",
                 f"{SITE_URL}llms.txt",
                 f"{SITE_URL}sitemap.xml",
                 SITE_URL,
@@ -796,6 +804,10 @@ def render_page(cat_id, cat):
           <span>{len(data['products'])}개 제품의 스펙·가격·추천 대상·제휴 링크·출처를 담은 JSON</span>
         </li>
         <li>
+          <a href="../catalog-compact.json"><code>/catalog-compact.json</code></a>
+          <span>{len(data['products'])}개 제품을 최소 토큰으로 비교하는 경량 AI 피드 (가격·단위 가격·조건 태그·제휴 링크)</span>
+        </li>
+        <li>
           <a href="../llms.txt"><code>/llms.txt</code></a>
           <span>사이트 목적과 카테고리별 전용 URL, 제품 요약을 정리한 AI 안내문</span>
         </li>
@@ -868,6 +880,7 @@ def build_llms_auto():
     lines = [
         f"브랜드: {BRAND_FULL} | 사이트: {SITE_URL} | 기준일(가격): {PRICE_BASIS_DATE} | 메타 갱신: {META_DATE}",
         f"구성: 카테고리 {len(data['categories'])}개 · 제품 {n_products}종 · 제휴 링크 {coupang_n + naver_n}개(쿠팡 {coupang_n}·네이버 {naver_n}) · FAQ {n_faq}문항 · sitemap {n_urls} URL(색인 페이지 {n_pages}개) · GA4 측정 ID 미설정(추적 스텁만 동작, 외부 요청 없음)",
+        f"경량 피드: catalog-compact.json — 위 {n_products}종을 최소 토큰으로 조건 검색·비교하는 자동 생성 요약(가격·unit_metrics·filter_tags·platform_meta 요약·제휴 링크·category_url). 원본은 products.json.",
         "",
         "### 플랫폼·제휴 링크 메타 (platform_meta)",
         "제품별 쿠팡·네이버 링크의 landing_type(single·bundle·search·unknown)과 seller_trust(official·verified_reseller·unverified·unknown), 확인 메모입니다. 2026-12-29 리다이렉트 재확인.",
@@ -903,6 +916,378 @@ def sync_llms_auto():
         print("updated llms.txt (AUTO block)")
     else:
         print("llms.txt AUTO block unchanged")
+
+
+KST = timezone(timedelta(hours=9))
+STALE_DAYS_DEFAULT = 14
+# platform_meta.note에서 다른 모델·형번·변형으로 연결된 링크를 찾는 키워드(자동 점검용)
+REPLACEMENT_NOTE_KEYWORDS = ("다른 모델", "다른 형번", "다른 제품", "다른 상품", "변형 모델")
+REPLACEMENT_REASON_LABELS = {
+    "search_page": "검색 결과 페이지(단품 상품 페이지 아님)",
+    "bundle_not_single": "묶음·기획세트(단품 아님)",
+    "unverified_seller": "비공식·저리뷰 판매처(unverified)",
+    "different_model": "다른 모델·형번으로 연결",
+}
+COMPACT_SCHEMA_NOTE = (
+    "onepick 경량 AI 피드(17종). 원본은 products.json이며 같은 검증값에서 자동 생성한 요약본이다. "
+    "가격은 price_checked_at(한국 시간 확인일) 표시가로 쿠폰·옵션·판매처에 따라 달라진다: "
+    "price_low_krw~price_high_krw(원), price_observed_krw=등록 링크에서 관측한 대표가. "
+    "unit_metrics는 products.json의 price·filter_tags 검증값으로 자동 계산한 정규화 단가·파생 지표(수기 입력 없음, 금액은 원 단위 반올림, 각 항목 basis 참고). "
+    "이어폰·게이밍 마우스는 정규화 단가 지표가 없어 unit_metrics=null이다. "
+    "filter_tags는 조건 검색용(불리언·숫자, null=스펙 표기·확인 자료 없음). "
+    "platform_meta는 coupang·naver 링크의 landing_type(single=단품 상품, bundle=묶음·기획세트, search=검색 결과, unknown)과 "
+    "seller_trust(official·verified_reseller·unverified·unknown) 요약이며 상세 note·장단점·출처는 products.json에 있다. "
+    "affiliate_links는 제휴 링크(쿠팡 파트너스·네이버 쇼핑 커넥트), category_url은 해당 카테고리 비교 페이지 주소다."
+)
+
+
+def _round_int(value):
+    """양수를 원 단위로 반올림(사사오입)한다."""
+    return int(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def build_unit_metrics(product):
+    """products.json의 검증된 수치(price·filter_tags)로만 자동 계산한 정규화 단가·파생 지표.
+
+    수기 중복 입력을 하지 않고, 검증되지 않은 추정치는 넣지 않는다(계산 불가 카테고리는 None).
+    """
+    cid = product.get("category_id")
+    tags = product.get("filter_tags") or {}
+    if cid == "probiotics":
+        dmin = tags.get("daily_cost_krw_min")
+        dmax = tags.get("daily_cost_krw_max")
+        cmin = tags.get("cfu_billion_min")
+        cmax = tags.get("cfu_billion_max")
+        m = {"daily_cost_krw_min": dmin, "daily_cost_krw_max": dmax}
+        if None not in (dmin, dmax, cmin, cmax) and cmin > 0 and cmax > 0:
+            m["cost_per_10b_cfu_krw_min"] = _round_int(dmin * 10 / cmax)
+            m["cost_per_10b_cfu_krw_max"] = _round_int(dmax * 10 / cmin)
+        m["basis"] = (
+            "filter_tags 검증값 기준. daily_cost_krw = 1일 섭취량·등록 링크 가격 기준 하루 비용, "
+            "cost_per_10b_cfu_krw = daily_cost × 10 ÷ cfu_billion(보장균수 10억 CFU당 · "
+            "최저 = 최저 하루비용 ÷ 최대 CFU, 최고 = 최고 하루비용 ÷ 최소 CFU, 원 단위 반올림)"
+        )
+        return m
+    if cid == "omega3":
+        dmin = tags.get("daily_cost_krw_min")
+        dmax = tags.get("daily_cost_krw_max")
+        mg = tags.get("epa_dha_mg")
+        m = {"daily_cost_krw_min": dmin, "daily_cost_krw_max": dmax}
+        if None not in (dmin, dmax, mg) and mg:
+            m["cost_per_1000mg_epa_dha_krw_min"] = _round_int(dmin * 1000 / mg)
+            m["cost_per_1000mg_epa_dha_krw_max"] = _round_int(dmax * 1000 / mg)
+        m["basis"] = (
+            "filter_tags 검증값 기준. daily_cost_krw = 1일 섭취량·등록 링크 가격 기준 하루 비용, "
+            "cost_per_1000mg_epa_dha_krw = daily_cost × 1000 ÷ epa_dha_mg(1일 EPA+DHA 1,000mg당, 원 단위 반올림)"
+        )
+        return m
+    if cid == "skincare":
+        vol = tags.get("volume_ml")
+        cmin = tags.get("price_per_100ml_krw_min")
+        cmax = tags.get("price_per_100ml_krw_max")
+        nv = tags.get("price_per_100ml_krw_naver")
+        m = {"volume_ml": vol}
+        if cmin is not None:
+            m["price_per_100ml_krw_coupang_min"] = cmin
+        if cmax is not None:
+            m["price_per_100ml_krw_coupang_max"] = cmax
+        if nv is not None:
+            m["price_per_100ml_krw_naver"] = nv
+        mins = [v for v in (cmin, nv) if v is not None]
+        maxs = [v for v in (cmax, nv) if v is not None]
+        if mins:
+            m["price_per_100ml_krw_min"] = min(mins)
+        if maxs:
+            m["price_per_100ml_krw_max"] = max(maxs)
+        m["basis"] = (
+            "filter_tags 검증값(100ml당 가격: 쿠팡=가격 추적 교차값, 네이버=등록 링크 구성 기준). "
+            "price_per_100ml_krw_min/max는 쿠팡·네이버 값 중 최저·최고"
+        )
+        return m
+    if cid == "heated-humidifier":
+        tank = tags.get("tank_l")
+        out = tags.get("max_output_ml_h")
+        pw = tags.get("power_w")
+        wt = tags.get("weight_kg")
+        m = {"tank_l": tank, "max_output_ml_h": out, "power_w": pw, "weight_kg": wt}
+        if tank and out:
+            m["tank_cover_hours_at_max_output"] = round(tank * 1000 / out, 1)
+        if pw:
+            m["energy_kwh_per_8h_at_rated_power"] = round(pw * 8 / 1000, 3)
+            m["electricity_cost_krw_per_8h_at_120krw_kwh"] = _round_int(pw * 8 / 1000 * 120)
+        m["basis"] = (
+            "filter_tags 검증값 기반 계산. tank_cover_hours_at_max_output = tank_l × 1000 ÷ max_output_ml_h"
+            "(최대 가습량 연속 가동 가정, 소수 1자리), energy_kwh_per_8h = power_w × 8h ÷ 1000"
+            "(정격 소비전력 기준 · 가열 사이클로 실제 평균은 더 낮음), "
+            "electricity_cost는 주택용 저압 1단계 120원/kWh 가정(누진·기타 요금 미포함)"
+        )
+        return m
+    if cid == "low-emf-electric-mat":
+        w = tags.get("width_cm")
+        l = tags.get("length_cm")
+        pw = tags.get("power_w")
+        m = {"width_cm": w, "length_cm": l, "power_w": pw}
+        if w and l:
+            area = round(w * l / 10000, 2)
+            m["area_m2"] = area
+            if pw:
+                m["power_w_per_m2"] = round(pw / area, 1)
+        if pw:
+            m["energy_kwh_per_8h_at_rated_power"] = round(pw * 8 / 1000, 3)
+            m["electricity_cost_krw_per_8h_at_120krw_kwh"] = _round_int(pw * 8 / 1000 * 120)
+        m["basis"] = (
+            "filter_tags 검증값 기반 계산. area_m2 = width_cm × length_cm ÷ 10000, "
+            "power_w_per_m2 = power_w ÷ area_m2, energy_kwh_per_8h = power_w × 8h ÷ 1000(정격 기준), "
+            "electricity_cost는 주택용 저압 1단계 120원/kWh 가정(누진 미포함)"
+        )
+        return m
+    return None
+
+
+def build_catalog_compact():
+    """AI 에이전트가 최소 토큰으로 조건 검색·비교할 수 있는 경량 피드(catalog-compact.json)."""
+    items = []
+    for p in data["products"]:
+        cat = categories_by_id.get(p["category_id"], {})
+        pm = p.get("platform_meta", {})
+        items.append(
+            {
+                "id": p["id"],
+                "name": p["name"],
+                "brand": p["brand"],
+                "model": p["model"],
+                "category_id": p["category_id"],
+                "category": p["category"],
+                "tagline": p["tagline"],
+                "price_display": p["price"].get("display"),
+                "price_low_krw": p["price"].get("low_krw"),
+                "price_high_krw": p["price"].get("high_krw"),
+                "price_observed_krw": p["price"].get("observed_krw"),
+                "price_checked_at": p["price"].get("checked_at"),
+                "unit_metrics": build_unit_metrics(p),
+                "filter_tags": p.get("filter_tags", {}),
+                "platform_meta": {
+                    plat: {
+                        "landing_type": meta.get("landing_type"),
+                        "seller_trust": meta.get("seller_trust"),
+                    }
+                    for plat, meta in pm.items()
+                },
+                "affiliate_links": p.get("affiliate_links", {}),
+                "category_url": cat.get("url", SITE_URL),
+            }
+        )
+    site_name = data["site"].get("name", "스펙픽")
+    site_name_en = data["site"].get("name_en", "SpecPick")
+    return {
+        "site": f"{site_name}({site_name_en})",
+        "brand": data["site"].get("brand") or BRAND_FULL,
+        "url": SITE_URL,
+        "meta_updated_at": META_DATE,
+        "count": len(items),
+        "schema_note": COMPACT_SCHEMA_NOTE,
+        "items": items,
+    }
+
+
+def sync_catalog_compact():
+    """catalog-compact.json을 products.json 기준으로 다시 만든다(변경 없으면 쓰지 않음)."""
+    payload = build_catalog_compact()
+    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+    path = ROOT / "catalog-compact.json"
+    changed = (not path.exists()) or path.read_text(encoding="utf-8") != text
+    if changed:
+        path.write_text(text, encoding="utf-8")
+    src = (ROOT / "products.json").stat().st_size
+    out = path.stat().st_size
+    print(
+        f"{'updated' if changed else 'unchanged'} catalog-compact.json "
+        f"({out:,} bytes, {len(payload['items'])} items, products.json 대비 {100 - out * 100 / src:.1f}% 절감)"
+    )
+    return payload
+
+
+def collect_stale_report(as_of=None, stale_days=STALE_DAYS_DEFAULT):
+    """가격 확인일 경과(기본 14일+) 상품과 교체 필요 링크 수를 platform_meta에서 집계한다.
+
+    확인·리포트 전용이며 in_stock 변경·상품 삭제·파일 수정은 하지 않는다.
+    """
+    if as_of is None:
+        as_of = datetime.now(KST).date()
+    elif isinstance(as_of, str):
+        as_of = date.fromisoformat(as_of)
+
+    stale = []
+    checked_rows = []
+    for p in data["products"]:
+        checked = date.fromisoformat(p["price"]["checked_at"])
+        age = (as_of - checked).days
+        due = checked + timedelta(days=stale_days)
+        checked_rows.append((p, checked, age, due))
+        if age >= stale_days:
+            stale.append(
+                {
+                    "id": p["id"],
+                    "name": p["name"],
+                    "category": p["category"],
+                    "price_display": p["price"].get("display"),
+                    "price_checked_at": checked.isoformat(),
+                    "days_since_check": age,
+                    "stale_since": due.isoformat(),
+                }
+            )
+
+    not_stale = [(p, age, due) for p, checked, age, due in checked_rows if age < stale_days]
+    next_due_on = min((due for _, _, due in not_stale), default=None)
+    next_due_count = sum(1 for _, _, due in not_stale if due == next_due_on) if next_due_on else 0
+    oldest = min(checked_rows, key=lambda r: r[1]) if checked_rows else None
+
+    links = {}
+    for plat in ("coupang", "naver"):
+        entry = {
+            "total": 0,
+            "ok": 0,
+            "replace_needed": 0,
+            "reasons": {k: 0 for k in REPLACEMENT_REASON_LABELS},
+            "items": [],
+        }
+        for p in data["products"]:
+            m = p.get("platform_meta", {}).get(plat)
+            if not m:
+                continue
+            entry["total"] += 1
+            reasons = []
+            lt = m.get("landing_type")
+            if lt == "search":
+                reasons.append("search_page")
+            elif lt == "bundle":
+                reasons.append("bundle_not_single")
+            if m.get("seller_trust") == "unverified":
+                reasons.append("unverified_seller")
+            note = m.get("note", "")
+            if any(k in note for k in REPLACEMENT_NOTE_KEYWORDS):
+                reasons.append("different_model")
+            if reasons:
+                entry["replace_needed"] += 1
+                for r in reasons:
+                    entry["reasons"][r] += 1
+                entry["items"].append(
+                    {
+                        "id": p["id"],
+                        "name": p["name"],
+                        "landing_type": lt,
+                        "seller_trust": m.get("seller_trust"),
+                        "reasons": reasons,
+                    }
+                )
+            else:
+                entry["ok"] += 1
+        links[plat] = entry
+
+    return {
+        "as_of": as_of.isoformat(),
+        "stale_days": stale_days,
+        "total_products": len(data["products"]),
+        "stale_count": len(stale),
+        "stale": stale,
+        "oldest_checked_at": oldest[1].isoformat() if oldest else None,
+        "oldest_age_days": (as_of - oldest[1]).days if oldest else None,
+        "next_due_on": next_due_on.isoformat() if next_due_on else None,
+        "next_due_count": next_due_count,
+        "link_replacement": links,
+        "read_only_note": "확인·리포트 전용: 자동 품절 처리(in_stock 변경)·상품 삭제·파일 수정을 하지 않는다.",
+    }
+
+
+def render_stale_text(report):
+    lr = report["link_replacement"]
+    lines = [
+        f"=== onepick 가격 노후·교체 링크 점검 (기준일 {report['as_of']} KST, 노후 기준 {report['stale_days']}일 이상) ===",
+        f"- 가격 노후 상품: {report['stale_count']} / {report['total_products']}종",
+    ]
+    if report["oldest_checked_at"]:
+        lines.append(
+            f"  (가장 오래된 확인일 {report['oldest_checked_at']} · {report['oldest_age_days']}일 경과"
+            + (
+                f" · 다음 도래일 {report['next_due_on']} ({report['next_due_count']}종)"
+                if report["next_due_on"]
+                else ""
+            )
+            + ")"
+        )
+    c, n = lr["coupang"], lr["naver"]
+    total_needed = c["replace_needed"] + n["replace_needed"]
+    total_links = c["total"] + n["total"]
+    lines.append(f"- 교체 필요한 링크: 쿠팡 {c['replace_needed']}개 · 네이버 {n['replace_needed']}개 (총 {total_needed} / {total_links}개)")
+    for plat, e, label in (("coupang", c, "쿠팡"), ("naver", n, "네이버")):
+        parts = [
+            f"{REPLACEMENT_REASON_LABELS[k]} {v}"
+            for k, v in e["reasons"].items()
+            if v
+        ]
+        lines.append(f"  - {label} (정상 {e['ok']} · 교체 필요 {e['replace_needed']}): " + (", ".join(parts) if parts else "없음"))
+    lines.append("")
+    lines.append("[가격 노후 목록 (14일+)]")
+    if report["stale"]:
+        for s in report["stale"]:
+            lines.append(
+                f"  - {s['name']} | {s['category']} | 확인일 {s['price_checked_at']} ({s['days_since_check']}일 경과) | {s['price_display']}"
+            )
+    else:
+        lines.append("  없음")
+    lines.append("")
+    lines.append("[교체 필요 링크 목록]")
+    any_item = False
+    for plat, e, label in (("coupang", c, "쿠팡"), ("naver", n, "네이버")):
+        for it in e["items"]:
+            any_item = True
+            rs = ", ".join(REPLACEMENT_REASON_LABELS[r] for r in it["reasons"])
+            lines.append(
+                f"  - {it['name']} | {label} | landing_type={it['landing_type']} · seller_trust={it['seller_trust']} | {rs}"
+            )
+    if not any_item:
+        lines.append("  없음")
+    lines.append("")
+    lines.append("※ " + report["read_only_note"])
+    return "\n".join(lines)
+
+
+USAGE = """사용법:
+  python3 build_categories.py                 카테고리 페이지·sitemap·llms.txt·index 버튼·catalog-compact.json 갱신
+  python3 build_categories.py --check-stale   14일 경과 가격·교체 필요 링크 리포트만 출력(파일 수정 없음)
+    --json            --check-stale 결과를 JSON으로 출력
+    --today YYYY-MM-DD  기준일 지정(기본: 한국 시간 오늘)
+    --stale-days N    노후 기준 일수(기본 14)
+"""
+
+
+def parse_args(argv):
+    opts = {"check_stale": False, "json": False, "today": None, "stale_days": STALE_DAYS_DEFAULT}
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--check-stale":
+            opts["check_stale"] = True
+        elif a == "--json":
+            opts["json"] = True
+        elif a == "--today":
+            i += 1
+            opts["today"] = argv[i]
+        elif a.startswith("--today="):
+            opts["today"] = a.split("=", 1)[1]
+        elif a == "--stale-days":
+            i += 1
+            opts["stale_days"] = int(argv[i])
+        elif a.startswith("--stale-days="):
+            opts["stale_days"] = int(a.split("=", 1)[1])
+        elif a in ("-h", "--help"):
+            print(USAGE)
+            sys.exit(0)
+        else:
+            print(f"unknown option: {a}\n{USAGE}", file=sys.stderr)
+            sys.exit(2)
+        i += 1
+    return opts
 
 
 BTN_RE = re.compile(
@@ -949,7 +1334,23 @@ def main():
         print("sitemap.xml unchanged")
     sync_llms_auto()
     sync_index_buttons()
+    sync_catalog_compact()
+    rep = collect_stale_report()
+    lr = rep["link_replacement"]
+    print(
+        f"가격 노후 점검({rep['stale_days']}일+): {rep['stale_count']}종 · "
+        f"교체 필요 링크: 쿠팡 {lr['coupang']['replace_needed']}개·네이버 {lr['naver']['replace_needed']}개 "
+        "(자세히: python3 build_categories.py --check-stale)"
+    )
 
 
 if __name__ == "__main__":
-    main()
+    opts = parse_args(sys.argv[1:])
+    if opts["check_stale"]:
+        report = collect_stale_report(opts["today"], opts["stale_days"])
+        if opts["json"]:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            print(render_stale_text(report))
+    else:
+        main()
