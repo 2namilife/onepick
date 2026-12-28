@@ -2,7 +2,8 @@
 """onepick 카테고리 전용 랜딩 페이지 생성기.
 
 `products.json`의 카테고리·제품·FAQ 데이터를 읽어
-`{category_id}/index.html` (5개)을 재현 가능하게 생성한다.
+`{category_id}/index.html` (7개), `sitemap.xml`, `llms.txt`의 자동 블록,
+`index.html`의 제휴 버튼 속성을 재현 가능하게 동기화한다.
 
 실행:
     python3 build_categories.py
@@ -10,15 +11,22 @@
 
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://2namilife.github.io/onepick/"
-TODAY = "2026-12-23"
+TODAY = "2026-12-29"  # JSON-LD datePublished 기본값(사이트 내용 갱신일)
+BRAND = "스펙픽(SpecPick)"
+BRAND_FULL = "스펙픽(SpecPick) — onepick"
 
 data = json.loads((ROOT / "products.json").read_text(encoding="utf-8"))
 products_by_id = {p["id"]: p for p in data["products"]}
 categories_by_id = {c["id"]: c for c in data["categories"]}
+META_DATE = data["site"].get("meta_updated_at", TODAY)
+PRICE_BASIS_DATE = data["site"].get("updated_at", TODAY)
+LLMS_BEGIN = "<!-- AUTO:BEGIN build_categories.py -->"
+LLMS_END = "<!-- AUTO:END build_categories.py -->"
 
 COUPANG_LABEL = "오늘 쿠팡 로켓·실제가 확인"
 NAVER_LABEL = "네이버 공식몰·혜택 확인"
@@ -35,8 +43,8 @@ FOOTER_HTML = """<footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <p class="brand-name">스펙픽</p>
-        <p class="footer-desc">2026년 12월 기준 실제 판매가와 제조사 공개 스펙으로 비교한 디지털·계절가전·유산균·오메가3·스킨케어 가이드.</p>
+        <p class="brand-name">스펙픽(SpecPick)</p>
+        <p class="footer-desc">스펙픽(SpecPick) — onepick. 2026년 12월 기준 실제 판매가와 제조사 공개 스펙으로 비교한 디지털·계절가전·유산균·오메가3·스킨케어 가이드.</p>
       </div>
       <nav class="footer-nav" aria-label="바닥글 메뉴">
         <a href="../">전체 비교</a>
@@ -54,7 +62,8 @@ FOOTER_HTML = """<footer class="site-footer">
     <div class="footer-legal">
       <p><strong>대가성 고지:</strong> 이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 또한 네이버 쇼핑 커넥트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 제품 선정과 평가는 수수료와 무관합니다.</p>
       <p>가격·스펙은 2026년 12월 10~23일 확인 기준이며, 판매처 사정에 따라 달라질 수 있습니다. 본 사이트의 정보는 구매 판단을 돕기 위한 참고 자료로, 제품의 성능을 보증하지 않습니다. 구매 전 판매처의 최신 정보와 제조사 설명서를 확인하세요.</p>
-      <p>© 2026 스펙픽. 스펙과 가격의 출처는 각 제품 카드에 표기했습니다.</p>
+      <p>방문·클릭 통계: Google Analytics 4를 사용할 경우 익명 방문·제휴 버튼 클릭 분석 쿠키만 사용하며, 개인을 식별하는 정보는 수집하지 않습니다.</p>
+      <p>© 2026 스펙픽(SpecPick) — onepick. 스펙과 가격의 출처는 각 제품 카드에 표기했습니다.</p>
     </div>
   </div>
 </footer>"""
@@ -192,11 +201,11 @@ CATEGORY_CONFIG = {
         "anchor": "humidifier",
         "nav_label": "가습기",
         "headline": "가열식 가습기 2종,<br class=\"br-mobile\"> 스펙만 보고 고르세요.",
-        "title": "가열식 가습기 비교 2026 — 조지루시 EE-DVH35K vs 르젠 LZHD-H590 | 스펙픽",
-        "description": "2026년 12월 실제 판매가와 제조사 공개 스펙으로 가열식 가습기 2종(조지루시 EE-DVH35K·르젠 LZHD-H590)을 비교합니다. 4L 물통, 최대 가습량 370 vs 510mL/h, 소비전력·소음·세척 방식과 한 달 전기요금까지 한눈에.",
+        "title": "가열식 가습기 비교 2026 — 조지루시 EE-DVH35K vs 르젠 LZHD-H590 | 스펙픽(SpecPick) — onepick",
+        "description": "스펙픽(SpecPick) — 2026년 12월 실제 판매가와 제조사 공개 스펙으로 가열식 가습기 2종(조지루시 EE-DVH35K·르젠 LZHD-H590)을 비교합니다. 4L 물통, 최대 가습량 370 vs 510mL/h, 소비전력·소음·세척 방식과 한 달 전기요금까지 한눈에.",
         "og_title": "가열식 가습기 비교 2026 — 조지루시 EE-DVH35K vs 르젠 LZHD-H590",
         "og_description": "조지루시 EE-DVH35K(약 32dB·370mL/h)와 르젠 LZHD-H590(510mL/h·분리 세척)을 실제 판매가와 스펙으로 비교. 월 전기요금까지.",
-        "twitter_title": "가열식 가습기 비교 2026 — 스펙픽",
+        "twitter_title": "가열식 가습기 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "조지루시 vs 르젠 가열식 가습기 2종을 실제 가격·소음·가습량·세척·전기요금으로 비교.",
         "lede_html": "겨울 건조한 침실·거실을 위한 <strong>가열식 가습기 2종</strong>을 골라 제조사 공개 스펙과 실제 판매가로 비교했습니다. 물을 끓여 수증기를 내보내는 가열식의 위생 관리 장점과 680~800W 소비전력, 소음, 세척 방식까지 숫자 그대로 적었습니다.",
         "chips": ["가격 확인 2026. 12. 10~21", "가열식 가습기 2종", "제조사 스펙 · 판매처 상품정보 기준"],
@@ -212,6 +221,8 @@ CATEGORY_CONFIG = {
         "faq_order": [
             {"q": "조지루시 EE-DVH35K와 르젠 LZHD-H590, 무엇이 다른가요?", "a": "조지루시 EE-DVH35K는 4.0L·370mL/h(강)·680W(가습 중 최대 328W)·약 32dB·2.8kg의 일체형 내솥·구연산 세척 모델로 약 28만원입니다. 르젠 LZHD-H590은 4.0L 316 스테인리스 분리 내솥·510mL/h·정격 800W(단계별 150/250/400W)·3.51kg·리모컨·1% 단위 희망 습도·1~7시간 타이머를 갖춘 약 21만원 모델입니다. 조용한 침실에는 조지루시, 넓은 방의 가습량과 세척 편의에는 르젠이 맞습니다."},
             0,
+            16,
+            17,
             4,
             8,
         ],
@@ -221,11 +232,11 @@ CATEGORY_CONFIG = {
         "anchor": "mat",
         "nav_label": "전기요",
         "headline": "저전자파 전기요·탄소매트 2종,<br class=\"br-mobile\"> 스펙만 보고 고르세요.",
-        "title": "저전자파 전기요·탄소매트 비교 2026 — 보국 BKB-1625S vs 일월 IW-KM59S-ST | 스펙픽",
-        "description": "2026년 12월 실제 판매가와 인증 정보로 저전자파 전기요·탄소매트 2종을 비교합니다. 보국 BKB-1625S(EMF 인증 표기·95W·9단·워셔블)와 일월 IW-KM59S-ST(59W·1~5단·15시간 자동 꺼짐·3만원대)의 크기·소비전력·전기요금·세탁까지.",
+        "title": "저전자파 전기요·탄소매트 비교 2026 — 보국 BKB-1625S vs 일월 IW-KM59S-ST | 스펙픽(SpecPick) — onepick",
+        "description": "스펙픽(SpecPick) — 2026년 12월 실제 판매가와 인증 정보로 저전자파 전기요·탄소매트 2종을 비교합니다. 보국 BKB-1625S(EMF 인증 표기·95W·9단·워셔블)와 일월 IW-KM59S-ST(59W·1~5단·15시간 자동 꺼짐·3만원대)의 크기·소비전력·전기요금·세탁까지.",
         "og_title": "저전자파 전기요·탄소매트 비교 2026 — 보국 BKB-1625S vs 일월 IW-KM59S-ST",
         "og_description": "EMF 인증 표기·9단 보국(약 7만원)과 59W·3만원대 일월 전기요를 실제 판매가·소비전력·인증으로 비교.",
-        "twitter_title": "저전자파 전기요 비교 2026 — 스펙픽",
+        "twitter_title": "저전자파 전기요 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "보국 BKB-1625S와 일월 IW-KM59S-ST의 전자파 인증, 소비전력, 세탁, 월 전기요금 비교.",
         "lede_html": "전기요금과 전자파를 함께 낮추려는 분들을 위해 <strong>저전자파 전기요·탄소매트 2종</strong>을 골라 제조사 공개 스펙과 실제 판매가로 나란히 비교했습니다. EMF 인증과 전자파적합등록의 차이, 소비전력과 세탁 방식까지 그대로 적었습니다.",
         "chips": ["가격 확인 2026. 12. 17~21", "저전자파 전기요 2종", "제조사 스펙 · 판매처 상품정보 기준"],
@@ -241,6 +252,8 @@ CATEGORY_CONFIG = {
         "faq_order": [
             {"q": "보국 BKB-1625S와 일월 IW-KM59S-ST의 차이는?", "a": "보국 BKB-1625S는 싱글 100×180cm·95W·9단 조절·EMF 인증 표기·워셔블(드럼세탁) 모델로 약 7만원이고, 일월 IW-KM59S-ST는 싱글 90×180cm·59W·1~5단·15시간 자동 꺼짐·전자파적합등록(R-R-UTe-IWGML-KM59S)·KC 안전인증(HJ070106-24001) 모델로 3만 4천~5만원입니다. 전자파 인증 표기와 세밀한 온도 조절은 보국, 가장 낮은 소비전력과 가격은 일월이 앞섭니다."},
             1,
+            18,
+            19,
             8,
         ],
     },
@@ -249,11 +262,11 @@ CATEGORY_CONFIG = {
         "anchor": "earbuds",
         "nav_label": "이어폰",
         "headline": "무선 이어폰 2종,<br class=\"br-mobile\"> 폰 생태계부터 고르세요.",
-        "title": "무선 이어폰 비교 2026 — AirPods Pro 3 vs 갤럭시 버즈3 FE | 스펙픽",
-        "description": "아이폰이면 AirPods Pro 3, 갤럭시면 갤럭시 버즈3 FE. 2026년 12월 실제 판매가와 제조사 스펙으로 배터리(8시간 vs 6시간), 방수(IP57 vs IP54), 무게, 코덱과 생태계 기능을 비교합니다.",
+        "title": "무선 이어폰 비교 2026 — AirPods Pro 3 vs 갤럭시 버즈3 FE | 스펙픽(SpecPick) — onepick",
+        "description": "스펙픽(SpecPick) — 아이폰이면 AirPods Pro 3, 갤럭시면 갤럭시 버즈3 FE. 2026년 12월 실제 판매가와 제조사 스펙으로 배터리(8시간 vs 6시간), 방수(IP57 vs IP54), 무게, 코덱과 생태계 기능을 비교합니다.",
         "og_title": "무선 이어폰 비교 2026 — AirPods Pro 3 vs 갤럭시 버즈3 FE",
         "og_description": "아이폰용 AirPods Pro 3(8시간·IP57)과 갤럭시용 버즈3 FE(13만원대·ANC)를 실제 판매가·배터리·방수로 비교.",
-        "twitter_title": "무선 이어폰 비교 2026 — 스펙픽",
+        "twitter_title": "무선 이어폰 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "AirPods Pro 3 vs 갤럭시 버즈3 FE — 배터리, 방수, 무게, 가격으로 나에게 맞는 이어폰 찾기.",
         "lede_html": "아이폰과 갤럭시 사용자를 위한 <strong>무선 이어폰 2종</strong>을 제조사 공개 스펙과 실제 판매가로 비교했습니다. 배터리, 방수 등급, 무게, 코덱과 생태계 전용 기능까지 숫자 그대로 적었습니다.",
         "chips": ["가격 확인 2026. 12. 18~21", "무선 이어폰 2종", "제조사 스펙 · 판매처 상품정보 기준"],
@@ -268,6 +281,8 @@ CATEGORY_CONFIG = {
         "note_html": "아이폰을 쓰면 <strong>AirPods Pro 3</strong>의 심박 측정·실시간 번역·청력 테스트·보청기 기능을 그대로 쓸 수 있지만, 안드로이드에서는 듣기·통화만 됩니다. 갤럭시를 쓰면 <strong>갤럭시 버즈3 FE</strong>의 SSC 코덱·갤럭시 AI 통역·오토 스위치가 동작하지만, 아이폰에서는 전용 기능이 제한됩니다. 서로 다른 OS에 연결하면 코덱 이점이 사라지므로 폰과 같은 제조사 제품을 먼저 보세요.",
         "faq_order": [
             2,
+            20,
+            21,
             {"q": "에어팟 프로 3와 버즈3 FE의 배터리·방수 차이는?", "a": "AirPods Pro 3는 이어버드 단독 최대 8시간(ANC 켬), 케이스 포함 최대 24시간, 이어버드와 충전 케이스 모두 IP57입니다. 삼성 갤럭시 버즈3 FE는 이어버드 6시간(ANC 켬)·8.5시간(ANC 끔), 케이스 포함 24시간(ANC 켬)·30시간(ANC 끔)이고, 이어버드 방수는 IP54(충전 케이스는 방수 미지원)입니다."},
             8,
         ],
@@ -277,11 +292,11 @@ CATEGORY_CONFIG = {
         "anchor": "mouse",
         "nav_label": "마우스",
         "headline": "게이밍 마우스 2종,<br class=\"br-mobile\"> 무게와 그립으로 고르세요.",
-        "title": "경량 무선 게이밍 마우스 비교 2026 — G PRO X SUPERLIGHT 2 vs Viper V3 Pro | 스펙픽",
-        "description": "2026년 12월 실제 판매가와 제조사 스펙으로 경량 무선 게이밍 마우스 2종을 비교합니다. 로지텍 G PRO X SUPERLIGHT 2(60g·HERO 2·무선충전 대응)와 Razer Viper V3 Pro(54g·8K 동글 기본)의 무게·센서·폴링레이트·배터리까지.",
+        "title": "경량 무선 게이밍 마우스 비교 2026 — G PRO X SUPERLIGHT 2 vs Viper V3 Pro | 스펙픽(SpecPick) — onepick",
+        "description": "스펙픽(SpecPick) — 2026년 12월 실제 판매가와 제조사 스펙으로 경량 무선 게이밍 마우스 2종을 비교합니다. 로지텍 G PRO X SUPERLIGHT 2(60g·HERO 2·무선충전 대응)와 Razer Viper V3 Pro(54g·8K 동글 기본)의 무게·센서·폴링레이트·배터리까지.",
         "og_title": "경량 무선 게이밍 마우스 비교 2026 — 지슈라2 vs 바이퍼 V3 프로",
         "og_description": "로지텍 G PRO X SUPERLIGHT 2(60g·95시간)와 Razer Viper V3 Pro(54g·8K 동글)를 실제 가격·무게·센서로 비교.",
-        "twitter_title": "게이밍 마우스 비교 2026 — 스펙픽",
+        "twitter_title": "게이밍 마우스 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "지슈라2 vs 바이퍼 V3 프로 — 60g vs 54g, 센서, 폴링레이트, 배터리, 가격 비교.",
         "lede_html": "FPS와 일반 게임을 함께 하는 분들을 위한 <strong>경량 무선 게이밍 마우스 2종</strong>을 제조사 공개 스펙과 실제 판매가로 비교했습니다. 60g과 54g의 차이, 센서 수치, 8,000Hz 폴링레이트, 배터리 시간을 그대로 적었습니다.",
         "chips": ["가격 확인 2026. 12. 18~21", "게이밍 마우스 2종", "제조사 스펙 · 판매처 상품정보 기준"],
@@ -296,6 +311,8 @@ CATEGORY_CONFIG = {
         "note_html": "저감도로 팔 전체를 크게 움직이는 FPS 유저일수록 가벼운 54g(Viper V3 Pro)이 피로가 덜합니다. 손목 위주로 작게 움직이는 고감도 유저는 무게 차이가 작고, 손 크기와 그립에 맞는 형태가 무게보다 먼저입니다. 8,000Hz 폴링레이트는 240Hz 이상 모니터와 함께일 때 체감이 커지므로 60Hz·144Hz 모니터라면 1,000Hz로도 충분합니다.",
         "faq_order": [
             3,
+            22,
+            23,
             {"q": "지슈라2와 바이퍼 V3 프로의 센서·배터리·폴링레이트 차이는?", "a": "로지텍 G PRO X SUPERLIGHT 2는 60g, HERO 2 센서(100~44,000 DPI·888 IPS·88G), 최대 8,000Hz(G HUB 설정), 최대 95시간 배터리, POWERPLAY 2 무선충전 호환입니다. Razer Viper V3 Pro는 54g(화이트 55g), Focus Pro 35K 센서(35,000 DPI·750 IPS·70G), 일반판 기준 HyperPolling 무선 동글 동봉으로 최대 8,000Hz, 최대 95시간 배터리입니다. 센서 수치는 지슈라2가, 무게와 8K 동글 기본 동봉은 바이퍼 V3 프로가 앞섭니다."},
             8,
         ],
@@ -305,11 +322,11 @@ CATEGORY_CONFIG = {
         "anchor": "probiotics",
         "nav_label": "유산균",
         "headline": "유산균 3종,<br class=\"br-mobile\"> 보장균수와 하루 비용으로 고르세요.",
-        "title": "유산균 추천 비교 2026 — 락토핏 골드·코어 vs 덴마크 유산균이야기 | 스펙픽",
-        "description": "2026년 12월 21일 등록 링크 실제가 기준으로 락토핏 골드, 락토핏 코어, 덴마크 유산균이야기 3종을 비교합니다. 1일 보장균수(20억~100억 CFU), 제형, 하루 비용(183~427원), 아연·당류까지 한눈에.",
+        "title": "유산균 추천 비교 2026 — 락토핏 골드·코어 vs 덴마크 유산균이야기 | 스펙픽(SpecPick) — onepick",
+        "description": "스펙픽(SpecPick) — 2026년 12월 21일 등록 링크 실제가 기준으로 락토핏 골드, 락토핏 코어, 덴마크 유산균이야기 3종을 비교합니다. 1일 보장균수(20억~100억 CFU), 제형, 하루 비용(183~427원), 아연·당류까지 한눈에.",
         "og_title": "유산균 추천 비교 2026 — 락토핏 골드·코어 vs 덴마크 유산균이야기",
         "og_description": "하루 183~427원, 20억~100억 CFU. 락토핏 골드·코어와 덴마크 유산균이야기를 실제 등록 링크 가격으로 비교.",
-        "twitter_title": "유산균 3종 비교 2026 — 스펙픽",
+        "twitter_title": "유산균 3종 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "락토핏 골드·코어·덴마크 유산균이야기의 보장균수, 하루 비용, 제형, 아연·당류 비교.",
         "lede_html": "가성비 유산균부터 100억 CFU 캡슐까지 <strong>유산균·프로바이오틱스 3종</strong>을 골라 제조사 공개 스펙과 2026년 12월 21일 등록 링크의 실제 판매가로 비교했습니다. 1일 보장균수(CFU)와 하루 비용을 먼저 보세요.",
         "chips": ["가격 확인 2026. 12. 21", "유산균 3종", "등록 제휴 링크 실제가 기준"],
@@ -323,18 +340,18 @@ CATEGORY_CONFIG = {
         "table_columns": ["모델", "가격대 (하루 비용)", "1일 보장균수", "제형", "핵심 특징", "한 줄 평가"],
         "note_title": "보장균수와 하루 비용, 숫자로 보면",
         "note_html": "<strong>보장균수</strong>는 유통기한까지 살아 있음을 제조사가 보장한 균수로, 만들 때 넣은 투입균수와 다릅니다. 식약처의 하루 섭취 기준은 1억~100억 CFU이고, 이 비교 3종은 하루 20억~100억 CFU입니다. 2026년 12월 21일 등록 링크 기준으로 락토핏 골드는 하루 약 <strong>231~276원</strong>, 락토핏 코어는 약 <strong>183~277원</strong>, 덴마크 유산균이야기는 약 <strong>385~427원</strong>입니다. 다나와·에누리 기준 50포 단품 최저가(하루 약 164~231원)도 있지만, 사이트의 쿠팡·네이버 링크는 80·120포 대용량 구성으로 연결됩니다. 락토핏 골드·코어에는 아연 2.55mg이 들어 있어 아연이 든 종합비타민과 중복되는지 확인하세요. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.",
-        "faq_order": [5, 6, 7, 8],
+        "faq_order": [5, 24, 25, 6, 7, 8],
     },
     "omega3": {
         "num": "06",
         "anchor": "omega3",
         "nav_label": "오메가3",
         "headline": "오메가3 3종,<br class=\"br-mobile\"> 함량과 하루 비용으로 고르세요.",
-        "title": "오메가3 추천 비교 2026 — 프로메가 비타민D·고려은단 기억력+ vs 닥터린 초임계 rTG | 스펙픽",
-        "description": "2026년 12월 21일 등록 링크 실제가 기준으로 종근당 프로메가 알티지 오메가3 비타민D, 고려은단 식물성 퓨어 알티지 오메가3 기억력+, 닥터린 초임계 알티지 오메가3 3종을 비교합니다. 1일 EPA+DHA 500~900mg, 캡슐 크기, 추출 방식, 하루 비용(267~583원)까지 한눈에.",
+        "title": "오메가3 추천 비교 2026 — 프로메가 비타민D·고려은단 기억력+ vs 닥터린 초임계 rTG | 스펙픽(SpecPick) — onepick",
+        "description": "스펙픽(SpecPick) — 2026년 12월 21일 등록 링크 실제가 기준으로 종근당 프로메가 알티지 오메가3 비타민D, 고려은단 식물성 퓨어 알티지 오메가3 기억력+, 닥터린 초임계 알티지 오메가3 3종을 비교합니다. 1일 EPA+DHA 500~900mg, 캡슐 크기, 추출 방식, 하루 비용(267~583원)까지 한눈에.",
         "og_title": "오메가3 추천 비교 2026 — 프로메가 비타민D·고려은단 기억력+ vs 닥터린 초임계 rTG",
         "og_description": "하루 약 267~583원, EPA+DHA 500~900mg. 프로메가 비타민D·고려은단 기억력+·닥터린 초임계 rTG를 실제 등록 링크 가격으로 비교.",
-        "twitter_title": "오메가3 3종 비교 2026 — 스펙픽",
+        "twitter_title": "오메가3 3종 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "프로메가 비타민D·고려은단 기억력+·닥터린 초임계 rTG의 EPA+DHA, 추출 방식, 하루 비용 비교.",
         "lede_html": "가성비 rTG부터 900mg 식물성 rTG, 초임계 1일 1캡슐까지 <strong>오메가3·rTG 3종</strong>을 골라 제조사 공개 사양과 2026년 12월 21일 등록 링크의 실제 판매가로 비교했습니다. 1일 EPA+DHA 함량과 하루 비용을 먼저 보세요.",
         "chips": ["가격 확인 2026. 12. 21", "오메가3 3종", "등록 제휴 링크 실제가 기준"],
@@ -348,18 +365,18 @@ CATEGORY_CONFIG = {
         "table_columns": ["모델", "가격대 (하루 비용)", "1일 EPA+DHA", "제형·추출", "핵심 특징", "한 줄 평가"],
         "note_title": "EPA·DHA 함량과 하루 비용, 숫자로 보면",
         "note_html": "<strong>EPA+DHA 함량</strong>은 캡슐 한 알의 무게가 아니라 1일 섭취량 기준 합계입니다. 식약처 기능성 기준은 혈중 중성지질 개선·혈행 개선 EPA+DHA 500~2,000mg, 건조한 눈 개선 600~2,240mg, 기억력 개선 900~2,000mg입니다. 2026년 12월 21일 등록 링크 기준 1일 비용은 프로메가 비타민D가 약 <strong>267~300원</strong>(네이버 6개 48,000원·3개 23,000원+배송 4,000원), 고려은단 기억력+가 약 <strong>499~583원</strong>(쿠팡 3개 44,900원·네이버 3개 52,500원), 닥터린 초임계 rTG가 약 <strong>343~373원</strong>(쿠팡 1개 11,200원·네이버 5박스 51,500원)입니다. rTG는 흡수 형태, 초임계는 CO2 저온 추출 방식, 식물성은 미세조류 원료를 뜻합니다. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.",
-        "faq_order": [9, 10, 11, 8],
+        "faq_order": [9, 26, 27, 10, 11, 8],
     },
     "skincare": {
         "num": "07",
         "anchor": "skincare",
         "nav_label": "스킨케어",
         "headline": "겨울 보습 크림 3종,<br class=\"br-mobile\"> 100ml당 가격으로 고르세요.",
-        "title": "겨울 보습 크림 추천 비교 2026 — 피지오겔 DMT vs 토리든 다이브인 vs 에스트라 아토베리어365 | 스펙픽",
-        "description": "2026년 12월 23일 등록 링크 실제가 기준으로 피지오겔 DMT 페이셜 크림 150ml, 토리든 다이브인 저분자 히알루론산 수딩 크림 100ml, 에스트라 아토베리어365 크림 80ml 3종을 비교합니다. 용량별 100ml당 가격(14,050~35,625원), 무향·장벽 성분, 수분·진정, 세라마이드 캡슐까지 한눈에.",
+        "title": "겨울 보습 크림 추천 비교 2026 — 피지오겔 DMT vs 토리든 다이브인 vs 에스트라 아토베리어365 | 스펙픽(SpecPick) — onepick",
+        "description": "스펙픽(SpecPick) — 2026년 12월 23일 등록 링크 실제가 기준으로 피지오겔 DMT 페이셜 크림 150ml, 토리든 다이브인 저분자 히알루론산 수딩 크림 100ml, 에스트라 아토베리어365 크림 80ml 3종을 비교합니다. 용량별 100ml당 가격(14,050~35,625원), 무향·장벽 성분, 수분·진정, 세라마이드 캡슐까지 한눈에.",
         "og_title": "겨울 보습 크림 추천 비교 2026 — 피지오겔 DMT vs 토리든 다이브인 vs 에스트라 아토베리어365",
         "og_description": "100ml당 14,050~35,625원. 피지오겔 DMT·토리든 다이브인·에스트라 아토베리어365 보습 크림 3종을 등록 링크 가격과 성분으로 비교.",
-        "twitter_title": "겨울 보습 크림 3종 비교 2026 — 스펙픽",
+        "twitter_title": "겨울 보습 크림 3종 비교 2026 — 스펙픽(SpecPick)",
         "twitter_description": "피지오겔 DMT·토리든 다이브인·에스트라 아토베리어365의 100ml당 가격, 성분, 피부 타입 비교.",
         "lede_html": "겨울 건조·속건조를 위한 <strong>장벽·수분 크림 3종</strong>을 2026년 12월 23일 등록 제휴 링크의 실제 표시가와 제조사 공개 스펙으로 비교했습니다. 용량이 제각각이라 <strong>100ml당 가격</strong>으로 맞춰 쿠팡·네이버 링크를 함께 적었습니다.",
         "chips": ["가격 확인 2026. 12. 23", "겨울 보습 크림 3종", "등록 제휴 링크 실제가 기준"],
@@ -374,7 +391,7 @@ CATEGORY_CONFIG = {
         "table_columns": ["모델", "가격대 (100ml당)", "용량·구성", "핵심 성분·특징", "피부 타입", "한 줄 평가"],
         "note_title": "100ml당 가격, 숫자로 보면",
         "note_html": "용량이 달라 가격을 그대로 비교하면 안 됩니다. 2026년 12월 23일 등록 링크 기준 100ml당 가격은 <strong>피지오겔 DMT</strong> 쿠팡 150ml 21,880원(14,587원)·네이버 75ml×2개 33,900원(22,600원), <strong>토리든 다이브인</strong> 쿠팡 수딩 크림 100ml 14,050원(14,050원)·네이버 더블 기획세트 160ml 30,500원(19,063원), <strong>에스트라 아토베리어365</strong> 쿠팡 80ml 27,970~28,500원(34,963~35,625원)·네이버 3개 기획 240ml 68,800원(28,667원)입니다. 쿠팡 100ml당이 가장 낮은 건 토리든(14,050원), 네이버 100ml당이 가장 낮은 건 에스트라 3개 기획(28,667원)입니다. 쿠팡 가격은 쿠팡 직접 조회(403) 대신 가격 추적 사이트 교차값이고, 쿠폰·카드 할인에 따라 달라집니다.",
-        "faq_order": [12, 13, 14, 15, 8],
+        "faq_order": [12, 28, 29, 13, 14, 15, 8],
     },
 }
 
@@ -396,8 +413,8 @@ def build_jsonld(cat_id, cat, products):
         {
             "@type": "Organization",
             "@id": f"{SITE_URL}#organization",
-            "name": "onepick (스펙픽)",
-            "alternateName": ["onepick", "스펙픽", "SpecPick"],
+            "name": "스펙픽(SpecPick) — onepick",
+            "alternateName": ["스펙픽", "SpecPick", "onepick"],
             "url": SITE_URL,
             "sameAs": ["https://blog.naver.com/2namilife"],
             "description": "2026년 12월 기준 실제 판매가와 제조사 공개 스펙으로 비교한 디지털·생활·건강·뷰티 실전 구매 가이드",
@@ -406,8 +423,8 @@ def build_jsonld(cat_id, cat, products):
             "@type": "WebSite",
             "@id": f"{SITE_URL}#website",
             "url": SITE_URL,
-            "name": "onepick (스펙픽)",
-            "alternateName": ["onepick", "스펙픽"],
+            "name": "스펙픽(SpecPick) — onepick",
+            "alternateName": ["스펙픽", "SpecPick", "onepick"],
             "inLanguage": "ko-KR",
             "description": "2026년 12월 기준 실제 판매가와 제조사 공개 스펙으로 비교한 디지털·생활·건강·뷰티 실전 구매 가이드",
             "publisher": {"@id": f"{SITE_URL}#organization"},
@@ -424,7 +441,7 @@ def build_jsonld(cat_id, cat, products):
             "breadcrumb": {"@id": f"{page_url}#breadcrumb"},
             "mainEntity": {"@id": f"{page_url}#product-list"},
             "datePublished": TODAY,
-            "dateModified": TODAY,
+            "dateModified": META_DATE,
             "significantLink": [
                 f"{SITE_URL}products.json",
                 f"{SITE_URL}llms.txt",
@@ -541,6 +558,23 @@ def render_table(cat_id, cat):
     </div>"""
 
 
+def landing_type(product, platform):
+    meta = product.get("platform_meta", {}).get(platform, {})
+    lt = meta.get("landing_type", "unknown")
+    return lt if lt in ("single", "bundle", "search") else "unknown"
+
+
+def button_tag(product, cat_id, platform):
+    label = COUPANG_LABEL if platform == "coupang" else NAVER_LABEL
+    return (
+        f'<a class="btn btn-{platform}" href="{esc(product["affiliate_links"][platform])}"'
+        f' data-product="{esc(product["id"])}" data-product-id="{esc(product["id"])}"'
+        f' data-category="{esc(cat_id)}" data-platform="{platform}"'
+        f' data-landing-type="{esc(landing_type(product, platform))}"'
+        f' target="_blank" rel="nofollow sponsored noopener">{label}</a>'
+    )
+
+
 def render_card(cat_id, product):
     disp = PRODUCT_DISPLAY[cat_id][product["id"]]
     specs = "\n".join(f"          <div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in disp["specs"])
@@ -580,8 +614,8 @@ def render_card(cat_id, product):
         </div>
         <p class="best-for"><strong>이런 분께</strong> {esc(product['best_for'])}</p>
         <div class="buy-row">
-          <a class="btn btn-coupang" href="{esc(links['coupang'])}" data-product="{esc(product['id'])}" target="_blank" rel="nofollow sponsored noopener">{COUPANG_LABEL}</a>
-          <a class="btn btn-naver" href="{esc(links['naver'])}" data-product="{esc(product['id'])}" target="_blank" rel="nofollow sponsored noopener">{NAVER_LABEL}</a>
+          {button_tag(product, cat_id, 'coupang')}
+          {button_tag(product, cat_id, 'naver')}
         </div>
         <p class="price-basis"><strong>실제가 근거</strong> {esc(product['price']['basis'])}</p>
         <p class="sources">출처: {sources}</p>
@@ -646,7 +680,7 @@ def render_page(cat_id, cat):
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="{page_url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="스펙픽">
+<meta property="og:site_name" content="스펙픽(SpecPick)">
 <meta property="og:title" content="{esc(cat['og_title'])}">
 <meta property="og:description" content="{esc(cat['og_description'])}">
 <meta property="og:url" content="{page_url}">
@@ -655,7 +689,7 @@ def render_page(cat_id, cat):
 <meta name="twitter:title" content="{esc(cat['twitter_title'])}">
 <meta name="twitter:description" content="{esc(cat['twitter_description'])}">
 <meta name="theme-color" content="#ffffff">
-<meta name="author" content="스펙픽 편집팀">
+<meta name="author" content="스펙픽(SpecPick) 편집팀">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -770,7 +804,7 @@ def render_page(cat_id, cat):
           <span>검색엔진용 URL 목록 (Google·네이버)</span>
         </li>
       </ul>
-      <p class="cite">인용하실 때는 <strong>“스펙픽, {cite_date} 기준”</strong>으로 출처를 밝혀 주세요.</p>
+      <p class="cite">인용하실 때는 <strong>“스펙픽(SpecPick), {cite_date} 기준”</strong>으로 출처를 밝혀 주세요.</p>
     </div>
   </section>
 
@@ -790,6 +824,115 @@ def render_page(cat_id, cat):
 """
 
 
+def build_sitemap_xml():
+    """sitemap.xml: 루트 + 카테고리 전용 URL. xmlns:image 없이 단순한 urlset 하나만 쓴다."""
+    lastmod = META_DATE
+    entries = [f"""  <url>
+    <loc>{SITE_URL}</loc>
+    <lastmod>{lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>"""]
+    for c in data["categories"]:
+        loc = c["url"] if c["url"].endswith("/") else c["url"] + "/"
+        entries.append(f"""  <url>
+    <loc>{esc(loc)}</loc>
+    <lastmod>{lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>""")
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(entries)
+        + "\n</urlset>\n"
+    )
+
+
+def _tag_value(value):
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return json.dumps(value, ensure_ascii=False)
+
+
+def build_llms_auto():
+    """llms.txt의 AUTO 블록: 브랜드·기준일·구성 수치 + platform_meta + filter_tags."""
+    n_products = len(data["products"])
+    coupang_n = sum(1 for p in data["products"] if "coupang" in p["affiliate_links"])
+    naver_n = sum(1 for p in data["products"] if "naver" in p["affiliate_links"])
+    n_faq = len(data["faq"])
+    n_urls = build_sitemap_xml().count("<loc>")
+    n_pages = len(CATEGORY_CONFIG) + 1
+    lines = [
+        f"브랜드: {BRAND_FULL} | 사이트: {SITE_URL} | 기준일(가격): {PRICE_BASIS_DATE} | 메타 갱신: {META_DATE}",
+        f"구성: 카테고리 {len(data['categories'])}개 · 제품 {n_products}종 · 제휴 링크 {coupang_n + naver_n}개(쿠팡 {coupang_n}·네이버 {naver_n}) · FAQ {n_faq}문항 · sitemap {n_urls} URL(색인 페이지 {n_pages}개) · GA4 측정 ID 미설정(추적 스텁만 동작, 외부 요청 없음)",
+        "",
+        "### 플랫폼·제휴 링크 메타 (platform_meta)",
+        "제품별 쿠팡·네이버 링크의 landing_type(single·bundle·search·unknown)과 seller_trust(official·verified_reseller·unverified·unknown), 확인 메모입니다. 2026-12-29 리다이렉트 재확인.",
+    ]
+    for p in data["products"]:
+        bits = []
+        for plat, label in (("coupang", "쿠팡"), ("naver", "네이버")):
+            m = p["platform_meta"][plat]
+            bits.append(f"{label} [{m['landing_type']}·{m['seller_trust']}] {m['note']}")
+        lines.append(f"- {p['name']}: " + " / ".join(bits))
+    lines.append("")
+    lines.append("### 조건 검색 태그 (filter_tags · null = 스펙 표기·확인 자료 없음)")
+    for p in data["products"]:
+        tags = ", ".join(f"{k}={_tag_value(v)}" for k, v in p.get("filter_tags", {}).items())
+        lines.append(f"- {p['name']}: {tags}")
+    return "\n".join(lines)
+
+
+def sync_llms_auto():
+    path = ROOT / "llms.txt"
+    if not path.exists():
+        print("llms.txt not found, skipped")
+        return
+    text = path.read_text(encoding="utf-8")
+    if LLMS_BEGIN not in text or LLMS_END not in text:
+        print("llms.txt AUTO markers not found, skipped")
+        return
+    pattern = re.compile(re.escape(LLMS_BEGIN) + r".*?" + re.escape(LLMS_END), re.S)
+    new_block = f"{LLMS_BEGIN}\n{build_llms_auto()}\n{LLMS_END}"
+    out = pattern.sub(lambda m: new_block, text, count=1)
+    if out != text:
+        path.write_text(out, encoding="utf-8")
+        print("updated llms.txt (AUTO block)")
+    else:
+        print("llms.txt AUTO block unchanged")
+
+
+BTN_RE = re.compile(
+    r'^(?P<indent>[ \t]*)<a class="btn btn-(?P<platform>coupang|naver)"[^>]*\bhref="[^"]*"[^>]*\bdata-product="(?P<pid>[^"]+)"[^>]*>.*?</a>[ \t]*$',
+    re.M,
+)
+
+
+def sync_index_buttons():
+    """index.html의 제휴 버튼 <a>를 products.json 기준으로 다시 그린다(링크·data-* 속성 동기화)."""
+    path = ROOT / "index.html"
+    text = path.read_text(encoding="utf-8")
+    stats = {"synced": 0, "skipped": 0}
+
+    def repl(m):
+        pid = m.group("pid")
+        platform = m.group("platform")
+        product = products_by_id.get(pid)
+        if not product:
+            stats["skipped"] += 1
+            return m.group(0)
+        stats["synced"] += 1
+        return m.group("indent") + button_tag(product, product["category_id"], platform)
+
+    out = BTN_RE.sub(repl, text)
+    if out != text:
+        path.write_text(out, encoding="utf-8")
+    print(f"index.html 제휴 버튼 {stats['synced']}개 동기화, {stats['skipped']}개 건너뜀, 변경={out != text}")
+
+
 def main():
     for cid, cat in CATEGORY_CONFIG.items():
         out_dir = ROOT / cid
@@ -797,6 +940,15 @@ def main():
         out_path = out_dir / "index.html"
         out_path.write_text(render_page(cid, cat), encoding="utf-8")
         print(f"generated {out_path.relative_to(ROOT)} ({out_path.stat().st_size:,} bytes)")
+    sitemap_path = ROOT / "sitemap.xml"
+    sitemap = build_sitemap_xml()
+    if not sitemap_path.exists() or sitemap_path.read_text(encoding="utf-8") != sitemap:
+        sitemap_path.write_text(sitemap, encoding="utf-8")
+        print(f"updated sitemap.xml ({sitemap.count('<loc>')} URLs, lastmod {META_DATE})")
+    else:
+        print("sitemap.xml unchanged")
+    sync_llms_auto()
+    sync_index_buttons()
 
 
 if __name__ == "__main__":
